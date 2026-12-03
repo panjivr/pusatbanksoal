@@ -43,8 +43,9 @@
     return box;
   }
   function render(focus=false) {
-    const area=$('pg-area').value, type=$('pg-type').value;
-    const shown=events.filter(e=>(type==='all'||e.source===type)&&(area==='world'||(e.lat>=-12&&e.lat<=8&&e.lng>=93&&e.lng<=143)));
+    const area=$('pg-area').value, type=$('pg-type').value, search=($('pg-search')?.value||'').trim().toLowerCase();
+    const onlyFire=$('pg-fire')?.checked;
+    const shown=events.filter(e=>(!onlyFire||e.category.toLowerCase()==='wildfires')&&(!search||e.title.toLowerCase().includes(search))&&(type==='all'||e.source===type)&&(area==='world'||(e.lat>=-12&&e.lat<=8&&e.lng>=93&&e.lng<=143)));
     $('pg-list').replaceChildren();points?.clearLayers();selected=new Map();
     if(focus&&map)map.setView(area==='id'?[-2.5,118]:[12,0],area==='id'?4:2);
     $('pg-result').textContent=shown.length ? shown.length+' kejadian sesuai filter.' : 'Belum ada kejadian untuk filter ini dari sumber yang berhasil dimuat.';
@@ -79,14 +80,17 @@
   if(typeof L!=='undefined'){
     try{
       map=L.map('pg-map',{minZoom:2}).setView([12,0],2);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+      const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
         .on('tileerror',()=>{$('pg-map-status').hidden=false;}).addTo(map);
       points=L.layerGroup().addTo(map);
+      window.BekalAtlas?.init(map, base);
     }catch{map=null;}
   }
   if(!map){$('pg-map').hidden=true;$('pg-map-status').hidden=false;}
+  $('pg-fire')?.addEventListener('change',()=>{if($('pg-fire').checked)$('pg-type').value='eonet';render();});
+  $('pg-search')?.addEventListener('input',()=>render());
   $('pg-refresh').addEventListener('click',refresh);
   $('pg-area').addEventListener('change',()=>render(true));
-  $('pg-type').addEventListener('change',()=>render());
+  $('pg-type').addEventListener('change',()=>{if($('pg-type').value==='usgs' && $('pg-fire'))$('pg-fire').checked=false;render();});
   refresh();
 })();
