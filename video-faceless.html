@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Video Faceless AI: Bikin Video YouTube dan TikTok Tanpa Tampil Wajah | Bekal</title>
-  <meta name="description" content="Ubah topik menjadi video faceless yang jadi: naskah, narasi suara, gambar AI, animasi, teks berjalan, dan musik. Simpan gaya sebagai template, kloning gaya video lain, potong video panjang jadi Shorts, atau jadwalkan video otomatis.">
+  <meta name="description" content="Buat video faceless langsung di browser: template gaya, naskah, gambar per adegan, narasi, musik, render WebM/MP4, subtitle, thumbnail, potong Shorts, kloning gaya, dan pabrik konten. Gratis dengan kunci API milikmu sendiri.">
   <meta name="feature:group" content="studio">
   <meta name="feature:icon" content="film">
   <link rel="canonical" href="https://pusatbanksoal.id/video-faceless.html">
@@ -27,7 +27,7 @@
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
-    "description": "Generator video faceless: ubah topik menjadi video jadi dengan naskah, narasi, gambar AI, animasi, dan teks berjalan, dengan template gaya yang bisa dipakai ulang.",
+    "description": "Generator video faceless Bekal yang berjalan di browser: template gaya, naskah, gambar per adegan, narasi opsional, render WebM/MP4, subtitle, thumbnail, clipping Shorts, kloning gaya, dan pabrik konten.",
     "inLanguage": "id-ID",
     "isPartOf": { "@type": "WebSite", "name": "Bekal", "url": "https://pusatbanksoal.id/" }
   }
@@ -52,6 +52,33 @@
     .vf-note{font-size:.9rem;color:var(--muted,#94a3b8);line-height:1.7}
     .vf-note a{color:var(--accent2,#5b8cff)}
     .vf-h2{font-size:1.35rem;margin:34px 0 6px}
+
+    .vf-wrap{max-width:1120px}
+    .vf-top{margin-bottom:18px}
+    .vf-back{min-height:44px;display:inline-flex;align-items:center;color:var(--accent-ink,var(--accent2))}
+    .vf-hero{text-align:left;padding:30px 0 8px;max-width:820px}
+    .vf-hero h1{font-size:clamp(2.4rem,6vw,4.3rem);letter-spacing:-1.5px}
+    .vf-lead{margin:0 0 22px;color:var(--muted-strong,#aeb6c6);font-size:1.05rem}
+    .vf-cta{justify-content:flex-start;margin:20px 0 22px}
+    .vf-cta a{min-height:48px}
+    .vf-stats{justify-content:flex-start;margin-bottom:42px}
+    .vf-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 38px}
+    .vf-choice{display:flex;flex-direction:column;gap:8px}
+    .vf-choice h3{margin:0;font-size:1.03rem}
+    .vf-choice p{margin:0;color:var(--muted-strong);line-height:1.6;font-size:.92rem;flex:1}
+    .vf-choice a{font-weight:800;color:var(--primary);text-decoration:none}
+    .vf-choice a:hover{text-decoration:underline;text-underline-offset:4px}
+    .vf-card{transition:transform .18s ease,border-color .18s ease}
+    .vf-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+    .vf-step b{font-family:var(--num);font-size:1.05rem;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);margin-bottom:10px}
+    .vf-faq{display:grid;gap:10px;margin:14px 0 34px}
+    .vf-faq details{border:1px solid var(--hair-dark);border-radius:14px;background:var(--card);padding:0 18px}
+    .vf-faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:800;color:var(--on-dark)}
+    .vf-faq p{margin:0 0 16px;color:var(--muted-strong);line-height:1.65}
+    .vf-limit{border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:0 14px 14px 0;padding:16px 18px}
+    .vf-limit p{margin:0;color:var(--muted-strong);line-height:1.7}
+    .vf-limit strong{color:var(--on-dark)}
+    @media(max-width:820px){.vf-choices{grid-template-columns:1fr}.vf-hero{text-align:left}.vf-cta a{flex:1 1 100%;justify-content:center}.vf-stats{margin-bottom:30px}}
   </style>
 </head>
 <body>
@@ -64,59 +91,56 @@
     <section class="vf-hero">
       <span class="section-eyebrow">Studio &middot; Video Tanpa Wajah</span>
       <h1>Video <span class="gradient-text">Faceless</span> AI</h1>
-      <p class="vf-lead">Cukup beri topik — sisanya dikerjakan mesin: naskah ditulis, narasi disuarakan, gambar dibuat, animasi dan teks berjalan dipasang, lalu video dirender jadi. Tanpa tampil wajah, tanpa rekam layar, tanpa edit manual berjam-jam.</p>
+      <p class="vf-lead">Pilih template, tulis atau buat naskah, pecah menjadi adegan, lalu render langsung di browser. Tanpa tampil wajah, tanpa langganan, dan tanpa mengirim proyekmu ke server Bekal.</p>
       <div class="vf-cta">
-        <a class="btn-primary" href="faceless-studio.html">Buat Video Sekarang — Gratis</a>
-        <a class="btn-outline" href="https://www.calliopelabs.co/" target="_blank" rel="noopener">Buka Calliope</a>
+        <a class="btn btn-primary" href="faceless-studio.html#buat">Buka Faceless Studio — Gratis</a>
+        <a class="btn btn-secondary" href="faceless-studio.html#klip">Potong Video Jadi Shorts</a>
       </div>
       <div class="vf-stats">
-        <span class="stat-chip">Shorts s.d. 3 menit</span>
-        <span class="stat-chip">Video panjang s.d. 60 menit</span>
-        <span class="stat-chip">Template gaya pakai ulang</span>
-        <span class="stat-chip">1 video jadi 50 Shorts</span>
+        <span class="stat-chip"><b>5</b><span>mode studio</span></span>
+        <span class="stat-chip"><b>3</b><span>rasio video</span></span>
+        <span class="stat-chip"><b>50</b><span>Shorts per video</span></span>
+        <span class="stat-chip"><b>0</b><span>server Bekal</span></span>
       </div>
     </section>
 
+
+    <h2 class="vf-h2">Mulai sesuai kebutuhanmu</h2>
+    <div class="vf-choices">
+      <article class="card vf-choice"><h3>Tanpa kunci AI</h3><p>Tempel naskah jadi, unggah gambar dan narasi sendiri, atau buat video teks berjalan tanpa suara. Langsung render.</p><a href="faceless-studio.html#buat">Mulai tanpa kunci →</a></article>
+      <article class="card vf-choice"><h3>Dengan bantuan AI</h3><p>Pakai kunci OpenRouter dan Gemini milikmu untuk naskah, gambar per adegan, karakter konsisten, dan suara narasi.</p><a href="faceless-studio.html#buat">Mulai dengan AI →</a></article>
+      <article class="card vf-choice"><h3>Dari video panjang</h3><p>Unggah podcast, ceramah, atau gameplay. Studio membaginya menjadi Shorts vertikal dengan latar blur atau potong tengah.</p><a href="faceless-studio.html#klip">Potong video →</a></article>
+    </div>
     <h2 class="vf-h2">Cara kerjanya</h2>
     <div class="vf-steps">
       <article class="card vf-step"><b>1</b><span>Topik</span><p>Beri topik, brief, naskah jadi, atau unggah narasimu sendiri.</p></article>
       <article class="card vf-step"><b>2</b><span>Naskah</span><p>Naskah ditulis mengikuti gaya template yang kamu pilih.</p></article>
-      <article class="card vf-step"><b>3</b><span>Narasi</span><p>Suara narator AI, bisa juga kloning suara dan banyak bahasa.</p></article>
-      <article class="card vf-step"><b>4</b><span>Gambar &amp; Klip</span><p>Gambar dan klip AI dibuat per adegan, karakternya konsisten.</p></article>
-      <article class="card vf-step"><b>5</b><span>Animasi &amp; Teks</span><p>Gerakan, teks berjalan, efek suara, dan musik dipasang otomatis.</p></article>
-      <article class="card vf-step"><b>6</b><span>Render</span><p>Video jadi masuk galeri, masih bisa diedit lagi sesudahnya.</p></article>
+      <article class="card vf-step"><b>3</b><span>Adegan</span><p>Naskah dipecah otomatis menjadi adegan yang mudah diperiksa dan diubah.</p></article>
+      <article class="card vf-step"><b>4</b><span>Gambar</span><p>Buat gambar AI, unggah gambar sendiri, atau pakai latar grafis bergerak.</p></article>
+      <article class="card vf-step"><b>5</b><span>Suara &amp; Musik</span><p>Pilih suara AI Gemini, unggah narasi sendiri, atau tanpa suara. Tambahkan musik latar bila perlu.</p></article>
+      <article class="card vf-step"><b>6</b><span>Render</span><p>Unduh WebM, ubah ke MP4, simpan subtitle SRT, lalu buat thumbnailnya.</p></article>
     </div>
 
     <h2 class="vf-h2">Yang bisa dilakukan</h2>
     <div class="vf-grid">
-      <article class="card vf-card">
-        <h3>Template Gaya</h3>
-        <p>Simpan satu gaya — tampilan, suara, dan pengaturan — lalu pakai ulang di semua video berikutnya. Sekali atur, konsisten selamanya.</p>
-      </article>
-      <article class="card vf-card">
-        <h3>Kloning Gaya Video</h3>
-        <p>Tempel tautan video YouTube, TikTok, atau Instagram yang kamu sukai; gayanya diekstrak menjadi template milikmu.</p>
-      </article>
-      <article class="card vf-card">
-        <h3>Clipping Otomatis</h3>
-        <p>Satu video panjang atau podcast dipotong menjadi sampai 50 Shorts vertikal yang siap unggah.</p>
-      </article>
-      <article class="card vf-card">
-        <h3>Otomasi Berkala</h3>
-        <p>Jadwalkan template membuat video sendiri setiap 1, 2, 3, atau 7 hari dari daftar topikmu — pabrik konten yang jalan sendiri.</p>
-      </article>
-      <article class="card vf-card">
-        <h3>Gaya Populer</h3>
-        <p>Sejarah stick figure, gaya Vox, manusia purba, Viking, sampai potongan klip viral — format yang terbukti ramai di YouTube dan TikTok.</p>
-      </article>
-      <article class="card vf-card">
-        <h3>Thumbnail &amp; Edit</h3>
-        <p>Buat thumbnail dari video yang jadi dan edit ulang hasil render tanpa mengulang dari nol.</p>
-      </article>
+      <article class="card vf-card"><h3>Template &amp; Karakter Konsisten</h3><p>Lima gaya bawaan plus template simpananmu. Deskripsi dan foto referensi karakter dipakai ulang agar tokoh utama tidak berubah-ubah.</p></article>
+      <article class="card vf-card"><h3>Gambar &amp; Narasi AI</h3><p>Dengan kunci milikmu, OpenRouter membantu naskah dan gambar, sedangkan Gemini memberi suara narasi. Tanpa kunci, unggah bahanmu sendiri.</p></article>
+      <article class="card vf-card"><h3>Potong Jadi Shorts</h3><p>Satu video panjang dapat dianalisis dari jeda hening, dipotong rata, atau diatur manual menjadi maksimal 50 Shorts vertikal.</p></article>
+      <article class="card vf-card"><h3>Kloning Gaya</h3><p>Baca gaya dari tautan YouTube/TikTok atau video unggahan, lalu simpan hasilnya sebagai template baru milikmu.</p></article>
+      <article class="card vf-card"><h3>Pabrik &amp; Otomasi</h3><p>Antrekan banyak topik sekaligus. Otomasi tersimpan akan ditandai saat jatuh tempo dan diproduksi sekali klik ketika halaman dibuka.</p></article>
+      <article class="card vf-card"><h3>Thumbnail &amp; Subtitle</h3><p>Ekspor subtitle SRT dan buat thumbnail YouTube 1280×720 dari gambar adegan, unggahan, atau latar warna template.</p></article>
     </div>
 
-    <h2 class="vf-h2">Dua jalur di Bekal</h2>
-    <p class="vf-note"><strong>Faceless Studio Bekal</strong> (tombol utama di atas) adalah mesin faceless milik sendiri di situs ini: gratis, berjalan penuh di browsermu, dan memakai kunci API milikmu sendiri untuk naskah, gambar, dan suara AI — tanpa langganan dan tanpa kredit pihak ketiga. <strong>Mesin Calliope</strong> adalah layanan milik <a href="https://www.calliopelabs.co/" target="_blank" rel="noopener">Calliope Labs</a> (pihak ketiga): render dikerjakan di server mereka dan dibayar dengan kredit — 1 USD = 100 kredit, paket mulai $37. <strong>Studio Film AI Bekal</strong> adalah studio timeline lengkap di situs ini untuk produksi yang lebih rinci. Pilih yang paling cocok dengan caramu bekerja.</p>
+    <h2 class="vf-h2">Batasnya, biar jelas</h2>
+    <div class="vf-limit"><p><strong>Faceless Studio gratis.</strong> Yang mungkin berbayar adalah pemakaian layanan AI dari akunmu sendiri, mengikuti aturan OpenRouter atau Google. Render berjalan dalam waktu nyata di browser, jadi video panjang memang membutuhkan waktu selama durasinya. Otomasi juga hanya berjalan saat halaman dibuka karena Bekal tidak memakai server latar. Untuk penyuntingan timeline yang sangat rinci, gunakan <a href="film-studio.html">Studio Film AI Bekal</a>.</p></div>
+
+    <h2 class="vf-h2">Pertanyaan umum</h2>
+    <div class="vf-faq">
+      <details><summary>Apakah benar-benar gratis?</summary><p>Studionya gratis dan tidak memakai kredit Bekal. Kamu hanya memakai kunci API milikmu bila ingin bantuan AI; biaya atau kuota gratisnya mengikuti penyedia kunci tersebut.</p></details>
+      <details><summary>Apakah naskah dan videoku dikirim ke Bekal?</summary><p>Tidak. Proyek, gambar, audio, dan render diproses di browser ini. Permintaan AI dikirim langsung dari browser ke OpenRouter atau Google dengan kunci milikmu.</p></details>
+      <details><summary>Format hasil akhirnya apa?</summary><p>Render utama WebM, tersedia pengubah ke MP4, unduhan subtitle SRT, proyek JSON, dan thumbnail JPG.</p></details>
+      <details><summary>Apakah otomasi tetap jalan saat tab ditutup?</summary><p>Tidak. Bekal adalah situs statis tanpa server latar. Saat halaman dibuka lagi, studio menunjukkan otomasi yang sudah jatuh tempo dan kamu bisa memproduksinya sekali klik.</p></details>
+    </div>
   </main>
 </body>
 </html>
