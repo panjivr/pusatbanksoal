@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faceless Studio — Bikin Video Faceless Gratis di Bekal</title>
+  <meta name="description" content="Studio video faceless milik Bekal: tulis atau tempel naskah, buat gambar per adegan, isi narasi, dan render video vertikal siap unggah. Gratis, kunci API milikmu sendiri, semua proses di browsermu.">
+  <meta name="feature:group" content="studio">
+  <meta name="feature:icon" content="film">
+  <link rel="canonical" href="https://pusatbanksoal.id/faceless-studio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bekal">
+  <meta property="og:title" content="Faceless Studio | Bekal">
+  <meta property="og:description" content="Topik jadi video faceless: naskah, gambar, narasi, teks berjalan, render — gratis dengan kunci API milikmu sendiri.">
+  <meta property="og:url" content="https://pusatbanksoal.id/faceless-studio.html">
+  <meta property="og:image" content="https://pusatbanksoal.id/og-image.png">
+  <meta name="theme-color" content="#0a0e17">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .fs-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
+    .fs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .fs-back{color:var(--accent2,#5b8cff);text-decoration:none;font-weight:600;font-size:.95rem}
+    .fs-head h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.2em 0 .15em}
+    .fs-head p{color:var(--muted,#94a3b8);margin:0 0 18px;line-height:1.6}
+    .fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:900px){.fs-grid{grid-template-columns:1fr}}
+    .fs-panel{padding:18px}
+    .fs-panel h2{font-size:1.05rem;margin:0 0 4px}
+    .fs-panel .sub{color:var(--muted,#94a3b8);font-size:.86rem;margin:0 0 12px;line-height:1.55}
+    .fs-panel label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 6px}
+    .fs-panel textarea,.fs-panel input[type=text],.fs-panel input[type=password],.fs-panel select{width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid var(--border,rgba(255,255,255,.12));border-radius:10px;color:inherit;padding:10px 12px;font:inherit;font-size:.92rem}
+    .fs-panel textarea{min-height:120px;resize:vertical;line-height:1.6}
+    .fs-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .fs-row>*{flex:1}
+    .fs-btn{cursor:pointer;border:1px solid var(--border,rgba(255,255,255,.16));background:rgba(255,255,255,.05);color:inherit;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:.9rem}
+    .fs-btn:hover{border-color:var(--primary,#fcd535)}
+    .fs-btn.primary{background:var(--primary,#fcd535);color:#111;border-color:transparent}
+    .fs-btn:disabled{opacity:.45;cursor:not-allowed}
+    .fs-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+    .fs-tpl button{text-align:left;cursor:pointer;border:1px solid var(--border,rgba(255,255,255,.12));background:rgba(255,255,255,.03);color:inherit;border-radius:10px;padding:10px;font:inherit}
+    .fs-tpl button.active{border-color:var(--primary,#fcd535);background:rgba(252,213,53,.08)}
+    .fs-tpl b{display:block;font-size:.88rem;margin-bottom:2px}
+    .fs-tpl span{font-size:.76rem;color:var(--muted,#94a3b8);line-height:1.4;display:block}
+    .fs-scene{border:1px solid var(--border,rgba(255,255,255,.1));border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+    .fs-scene header{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+    .fs-scene header b{font-size:.9rem}
+    .fs-scene .dur{font-size:.78rem;color:var(--muted,#94a3b8)}
+    .fs-scene textarea{min-height:64px}
+    .fs-scene .thumb{width:100%;height:130px;object-fit:cover;border-radius:8px;background:#111827;display:block}
+    .fs-scene .thumb-empty{height:130px;border-radius:8px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;color:var(--muted,#94a3b8);font-size:.82rem;text-align:center;padding:0 12px}
+    .fs-status{font-size:.88rem;line-height:1.6;color:var(--muted,#94a3b8);white-space:pre-wrap}
+    .fs-status b{color:inherit}
+    progress{width:100%;height:10px;accent-color:var(--primary,#fcd535)}
+    video{width:100%;border-radius:12px;background:#000}
+    .fs-note{font-size:.82rem;color:var(--muted,#94a3b8);line-height:1.65}
+    .fs-note a{color:var(--accent2,#5b8cff)}
+  </style>
+</head>
+<body>
+  <main class="fs-wrap">
+    <div class="fs-top">
+      <a class="fs-back" href="video-faceless.html">&larr; Video Faceless AI</a>
+      <span class="badge">Gratis &middot; BYOK</span>
+    </div>
+    <div class="fs-head">
+      <span class="section-eyebrow">Studio Bekal</span>
+      <h1>Faceless <span class="gradient-text">Studio</span></h1>
+      <p>Mesin video faceless milik Bekal sendiri. Tempel naskah atau tulis dari topik, buat gambar tiap adegan, isi narasi, lalu render video vertikal siap unggah — semua di browsermu, tanpa langganan, tanpa unggah ke server mana pun.</p>
+    </div>
+
+    <div class="fs-grid">
+      <section class="card fs-panel">
+        <h2>1. Template gaya</h2>
+        <p class="sub">Template mengunci gaya gambar, gaya bahasa, dan musik latar teksmu. Pilih satu, atau simpan gayamu sendiri.</p>
+        <div class="fs-tpl" id="tplList"></div>
+        <label for="tplName">Simpan gaya sendiri</label>
+        <div class="fs-row">
+          <input type="text" id="tplName" placeholder="Nama template, mis. Sejarah Stickman">
+          <button class="fs-btn" id="tplSave" type="button">Simpan dari isian saat ini</button>
+        </div>
+
+        <h2 style="margin-top:26px">2. Topik &amp; naskah</h2>
+        <p class="sub">Tempel naskah jadi, atau tulis topik lalu biarkan AI menyusun naskahnya (perlu kunci API).</p>
+        <label for="topic">Topik / brief (untuk buat naskah otomatis)</label>
+        <input type="text" id="topic" placeholder="Mis. Kisah manusia purba pertama kali menemukan api">
+        <label for="script">Naskah</label>
+        <textarea id="script" placeholder="Tempel naskah di sini, atau buat dari topik. Satu baris kosong = ganti adegan."></textarea>
+        <div class="fs-row" style="margin-top:10px">
+          <button class="fs-btn" id="btnScript" type="button">Buat naskah dari topik</button>
+          <button class="fs-btn primary" id="btnScenes" type="button">Pecah jadi adegan</button>
+        </div>
+        <p class="fs-note" id="scriptMeta">0 kata</p>
+
+        <h2 style="margin-top:26px">3. Kunci API (milikmu, tersimpan di browser ini saja)</h2>
+        <p class="sub">Tanpa kunci pun studio jalan: tempel naskah, unggah gambar dan narasimu sendiri, render tetap bisa. Kunci hanya untuk naskah otomatis, gambar AI, dan suara AI.</p>
+        <label for="orKey">OpenRouter API key — naskah &amp; gambar AI</label>
+        <input type="password" id="orKey" placeholder="sk-or-..." autocomplete="off">
+        <label for="gmKey">Google Gemini API key — suara narasi AI (TTS)</label>
+        <input type="password" id="gmKey" placeholder="AIza..." autocomplete="off">
+        <div class="fs-row" style="margin-top:10px">
+          <div>
+            <label for="orModel" style="margin-top:0">Model naskah</label>
+            <input type="text" id="orModel" value="google/gemini-2.5-flash">
+          </div>
+          <div>
+            <label for="orImgModel" style="margin-top:0">Model gambar</label>
+            <input type="text" id="orImgModel" value="google/gemini-2.5-flash-image">
+          </div>
+        </div>
+      </section>
+
+      <section class="card fs-panel">
+        <h2>4. Narasi</h2>
+        <p class="sub">Pilih sumber suara video.</p>
+        <label for="voiceMode">Mode narasi</label>
+        <select id="voiceMode">
+          <option value="tts">Suara AI (Gemini TTS, perlu kunci Gemini)</option>
+          <option value="upload">Unggah narasi sendiri (satu file audio utuh)</option>
+          <option value="silent">Tanpa suara — teks berjalan saja</option>
+        </select>
+        <div id="voiceUploadRow" style="display:none">
+          <label for="voiceFile">File narasi (MP3/WAV/M4A)</label>
+          <input type="file" id="voiceFile" accept="audio/*">
+        </div>
+        <label for="voiceName">Suara TTS</label>
+        <select id="voiceName">
+          <option value="Kore">Kore — tegas</option>
+          <option value="Puck">Puck — ceria</option>
+          <option value="Charon">Charon — dalam</option>
+          <option value="Aoede">Aoede — lembut</option>
+          <option value="Fenrir">Fenrir — berwibawa</option>
+        </select>
+
+        <h2 style="margin-top:26px">5. Adegan</h2>
+        <p class="sub">Setiap adegan: satu potong naskah + satu gambar. Gambar bisa dibuat AI, diunggah, atau dibiarkan sebagai latar grafis bergerak.</p>
+        <div id="sceneList"></div>
+        <div class="fs-row">
+          <button class="fs-btn" id="btnImages" type="button">Buat semua gambar (AI)</button>
+          <button class="fs-btn" id="btnAddScene" type="button">+ Adegan kosong</button>
+        </div>
+
+        <h2 style="margin-top:26px">6. Render</h2>
+        <p class="sub">Render berjalan langsung di browser (waktu render = lama video). Hasilnya file WebM — diterima YouTube dan TikTok.</p>
+        <label for="ratio">Rasio</label>
+        <select id="ratio">
+          <option value="9:16">9:16 — Shorts / Reels / TikTok</option>
+          <option value="16:9">16:9 — YouTube panjang</option>
+          <option value="1:1">1:1 — Kotak</option>
+        </select>
+        <div class="fs-row" style="margin-top:14px">
+          <button class="fs-btn primary" id="btnRender" type="button">Render video</button>
+        </div>
+        <p style="margin-top:12px"><progress id="prog" value="0" max="100" style="display:none"></progress></p>
+        <p class="fs-status" id="status">Siap. Mulai dari naskah di panel kiri.</p>
+        <div id="result" style="display:none">
+          <video id="preview" controls playsinline></video>
+          <div class="fs-row" style="margin-top:10px">
+            <a class="fs-btn primary" id="btnDownload" href="#" download="video-faceless-bekal.webm" style="text-align:center;text-decoration:none">Unduh video</a>
+          </div>
+        </div>
+        <p class="fs-note" style="margin-top:14px">Kunci API hanya tersimpan di penyimpanan lokal browser ini dan dikirim langsung ke penyedia (OpenRouter / Google) — tidak pernah ke server Bekal. Biaya pemakaian mengikuti tarif penyedia; tingkat gratis Gemini dan model murah OpenRouter biasanya cukup untuk produksi harian.</p>
+      </section>
+    </div>
+  </main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LS_KEY = "bekal_faceless_v1";
+const state = { template: "stickman", scenes: [], voiceUrl: null };
+const TEMPLATES = [
+  { id:"stickman", name:"Stick Figure History", desc:"Tokoh stik sederhana, latar polos, humor kering", img:"simple stick figure characters, flat 2D cartoon, plain background, minimal, funny history scene", lang:"Bahasa Indonesia santai, kalimat pendek, punchline di akhir adegan" },
+  { id:"vox", name:"Vox Style", desc:"Kolase kertas, potongan foto, garis tegas", img:"paper collage editorial illustration, cut-out shapes, bold outlines, magazine explainer style", lang:"Bahasa Indonesia jelas dan padat, gaya penjelasan media" },
+  { id:"purba", name:"Ancient Humans", desc:"Manusia purba sinematik, warna tanah", img:"cinematic prehistoric humans scene, earthy tones, dramatic light, realistic illustration", lang:"Bahasa Indonesia naratif, rasa ingin tahu, tempo sedang" },
+  { id:"fakta", name:"Fakta Cepat", desc:"Fakta singkat 30-60 detik, tempo cepat", img:"bright bold flat illustration, high contrast, energetic, single clear subject", lang:"Bahasa Indonesia super ringkas, satu fakta per adegan, hook kuat di awal" },
+  { id:"cerita", name:"Cerita Sinematik", desc:"Cerita bersambung, emosi, cliffhanger", img:"cinematic digital painting, moody lighting, emotional scene, film still", lang:"Bahasa Indonesia mengalir, membangun emosi, tutup dengan cliffhanger" }
+];
+function loadStore(){ try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch(e){ return {}; } }
+function saveStore(patch){ const s = Object.assign(loadStore(), patch); localStorage.setItem(LS_KEY, JSON.stringify(s)); }
+function allTemplates(){ return TEMPLATES.concat(loadStore().customTemplates || []); }
+function activeTemplate(){ return allTemplates().find(t => t.id === state.template) || TEMPLATES[0]; }
+function renderTemplates(){
+  $("tplList").innerHTML = "";
+  allTemplates().forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = t.id === state.template ? "active" : "";
+    b.innerHTML = "<b></b><span></span>"; b.querySelector("b").textContent = t.name; b.querySelector("span").textContent = t.desc;
+    b.onclick = () => { state.template = t.id; renderTemplates(); };
+    $("tplList").appendChild(b);
+  });
+}
+$("tplSave").onclick = () => {
+  const name = $("tplName").value.trim(); if (!name) { setStatus("Isi dulu nama templatenya."); return; }
+  const t = { id: "custom-" + Date.now(), name, desc: "Template simpananmu", img: activeTemplate().img, lang: activeTemplate().lang };
+  const customs = (loadStore().customTemplates || []).concat([t]);
+  saveStore({ customTemplates: customs }); state.template = t.id; renderTemplates();
+  setStatus("Template \"" + name + "\" tersimpan di browser ini.");
+};
+function setStatus(msg){ $("status").textContent = msg; }
+function wordsOf(t){ return (t.trim().match(/\S+/g) || []).length; }
+function estDur(text){ return Math.max(2.2, wordsOf(text) / 2.6); }
+$("script").addEventListener("input", () => { $("scriptMeta").textContent = wordsOf($("script").value) + " kata · perkiraan " + Math.round(wordsOf($("script").value) / 2.6) + " detik narasi"; });
+async function orChat(messages, model){
+  const key = $("orKey").value.trim(); if (!key) throw new Error("Kunci OpenRouter belum diisi.");
+  const r = await fetch("https://openrouter.ai/api/v1/chat/completions", { method:"POST", headers:{ "Authorization":"Bearer " + key, "Content-Type":"application/json" }, body: JSON.stringify({ model: model || $("orModel").value.trim(), messages }) });
+  if (!r.ok) throw new Error("OpenRouter menjawab " + r.status + ". Periksa kunci dan model.");
+  const j = await r.json(); return j.choices[0].message.content || "";
+}
+$("btnScript").onclick = async () => {
+  const topic = $("topic").value.trim(); if (!topic) { setStatus("Isi topiknya dulu."); return; }
+  const t = activeTemplate();
+  setStatus("Menyusun naskah dari topik...");
+  try {
+    const out = await orChat([
+      { role:"system", content:"Kamu penulis naskah video faceless. Gaya bahasa: " + t.lang + ". Tulis naskah narasi saja, tanpa judul, tanpa keterangan adegan. Pisahkan tiap adegan dengan satu baris kosong. Total 120-180 kata." },
+      { role:"user", content:"Topik: " + topic }
+    ]);
+    $("script").value = out.trim(); $("script").dispatchEvent(new Event("input"));
+    setStatus("Naskah jadi. Klik \"Pecah jadi adegan\".");
+  } catch(e){ setStatus("Gagal: " + e.message); }
+};
+function splitScenes(){
+  const raw = $("script").value.trim(); if (!raw) { setStatus("Naskahnya masih kosong."); return; }
+  let parts = raw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  if (parts.length === 1) {
+    const sents = raw.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+/g) || [raw];
+    parts = []; let cur = "";
+    sents.forEach(s => { if (wordsOf(cur) >= 22) { parts.push(cur.trim()); cur = ""; } cur += s; });
+    if (cur.trim()) parts.push(cur.trim());
+  }
+  const t = activeTemplate();
+  state.scenes = parts.map(text => ({ text, prompt: t.img + ". Scene: " + text.slice(0, 140), img: null, imgObj: null }));
+  renderScenes(); setStatus(state.scenes.length + " adegan terbentuk. Buat gambarnya, atau langsung render dengan latar grafis.");
+}
+$("btnScenes").onclick = splitScenes;
+$("btnAddScene").onclick = () => { state.scenes.push({ text:"", prompt: activeTemplate().img, img:null, imgObj:null }); renderScenes(); };
+function renderScenes(){
+  const box = $("sceneList"); box.innerHTML = "";
+  state.scenes.forEach((sc, i) => {
+    const d = document.createElement("div"); d.className = "fs-scene";
+    d.innerHTML = "<header><b>Adegan " + (i+1) + "</b><span class='dur'>±" + estDur(sc.text).toFixed(1) + " dtk</span></header>";
+    if (sc.img) { const im = document.createElement("img"); im.className = "thumb"; im.src = sc.img; d.appendChild(im); }
+    else { const ph = document.createElement("div"); ph.className = "thumb-empty"; ph.textContent = "Latar grafis bergerak (tanpa gambar)"; d.appendChild(ph); }
+    const ta = document.createElement("textarea"); ta.value = sc.text; ta.placeholder = "Teks narasi adegan ini";
+    ta.oninput = () => { sc.text = ta.value; d.querySelector(".dur").textContent = "±" + estDur(sc.text).toFixed(1) + " dtk"; };
+    d.appendChild(ta);
+    const row = document.createElement("div"); row.className = "fs-row"; row.style.marginTop = "8px";
+    const bImg = document.createElement("button"); bImg.className = "fs-btn"; bImg.type = "button"; bImg.textContent = "Gambar AI";
+    bImg.onclick = () => genImage(i, bImg);
+    const lab = document.createElement("label"); lab.className = "fs-btn"; lab.style.textAlign = "center"; lab.textContent = "Unggah gambar";
+    const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.style.display = "none";
+    fi.onchange = () => { const f = fi.files[0]; if (!f) return; const url = URL.createObjectURL(f); setSceneImg(i, url); };
+    lab.appendChild(fi);
+    const bDel = document.createElement("button"); bDel.className = "fs-btn"; bDel.type = "button"; bDel.textContent = "Hapus";
+    bDel.onclick = () => { state.scenes.splice(i, 1); renderScenes(); };
+    row.append(bImg, lab, bDel); d.appendChild(row);
+    box.appendChild(d);
+  });
+}
+function setSceneImg(i, url){
+  const sc = state.scenes[i]; sc.img = url;
+  const img = new Image(); img.onload = () => { sc.imgObj = img; renderScenes(); }; img.src = url;
+}
+async function genImage(i, btn){
+  const key = $("orKey").value.trim(); if (!key) { setStatus("Gambar AI perlu kunci OpenRouter."); return; }
+  const sc = state.scenes[i]; const old = btn.textContent; btn.disabled = true; btn.textContent = "Membuat...";
+  try {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", { method:"POST", headers:{ "Authorization":"Bearer " + key, "Content-Type":"application/json" }, body: JSON.stringify({ model: $("orImgModel").value.trim(), messages:[{ role:"user", content: sc.prompt }], modalities:["image","text"] }) });
+    if (!r.ok) throw new Error("OpenRouter " + r.status);
+    const j = await r.json(); const msg = j.choices[0].message;
+    const img = (msg.images && msg.images[0] && (msg.images[0].image_url?.url || msg.images[0].url)) || null;
+    if (!img) throw new Error("Model tidak mengembalikan gambar. Coba model gambar lain.");
+    setSceneImg(i, img); setStatus("Gambar adegan " + (i+1) + " jadi.");
+  } catch(e){ setStatus("Gagal gambar adegan " + (i+1) + ": " + e.message); }
+  btn.disabled = false; btn.textContent = old;
+}
+$("btnImages").onclick = async () => { for (let i = 0; i < state.scenes.length; i++) { if (!state.scenes[i].img) await genImage(i, $("btnImages")); } };
+$("voiceMode").onchange = () => { $("voiceUploadRow").style.display = $("voiceMode").value === "upload" ? "" : "none"; };
+$("voiceFile").onchange = () => { const f = $("voiceFile").files[0]; if (f) { state.voiceUrl = URL.createObjectURL(f); setStatus("Narasi terunggah: " + f.name); } };
+["orKey","gmKey","orModel","orImgModel"].forEach(id => { const v = loadStore()[id]; if (v) $(id).value = v; $(id).addEventListener("change", () => saveStore({ [id]: $(id).value })); });
+renderTemplates(); renderScenes();
+</script>
+<script>
+"use strict";
+/* ===== Mesin render: canvas + MediaRecorder, semua lokal ===== */
+function pcmToBuffer(ctx, b64){
+  const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const dv = new DataView(bytes.buffer); const n = Math.floor(bytes.length / 2);
+  const buf = ctx.createBuffer(1, n, 24000); const ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = dv.getInt16(i * 2, true) / 32768;
+  return buf;
+}
+async function geminiTTS(text, ctx){
+  const key = $("gmKey").value.trim(); if (!key) throw new Error("Kunci Gemini belum diisi.");
+  const model = "gemini-2.5-flash-preview-tts";
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
+    method:"POST", headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ contents:[{ parts:[{ text }]}], generationConfig:{ responseModalities:["AUDIO"], speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName: $("voiceName").value } } } } })
+  });
+  if (!r.ok) throw new Error("Gemini TTS " + r.status);
+  const j = await r.json();
+  const data = j.candidates[0].content.parts.find(p => p.inlineData)?.inlineData?.data;
+  if (!data) throw new Error("Gemini tidak mengembalikan suara.");
+  return pcmToBuffer(ctx, data);
+}
+function wrapText(ctx, text, maxW){
+  const words = text.split(/\s+/); const lines = []; let cur = "";
+  words.forEach(w => { const test = cur ? cur + " " + w : w; if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test; });
+  if (cur) lines.push(cur); return lines;
+}
+function drawScene(ctx, W, H, sc, t01, idx, total){
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  const hues = [222, 262, 160, 16, 340, 197];
+  const h1 = hues[idx % hues.length];
+  g.addColorStop(0, "hsl(" + h1 + ",45%," + (16 + 6 * Math.sin(t01 * 3)) + "%)");
+  g.addColorStop(1, "hsl(" + ((h1 + 40) % 360) + ",55%,10%)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (sc.imgObj) {
+    const img = sc.imgObj; const scale = Math.max(W / img.width, H / img.height) * (1 + 0.08 * t01);
+    const w = img.width * scale, h = img.height * scale;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  } else {
+    ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.textAlign = "center";
+    ctx.font = "700 " + Math.round(W * 0.055) + "px system-ui, sans-serif";
+    const kw = sc.text.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
+    wrapText(ctx, kw, W * 0.8).forEach((ln, i, arr) => ctx.fillText(ln, W / 2, H * 0.42 + (i - (arr.length - 1) / 2) * W * 0.07));
+  }
+  const og = ctx.createLinearGradient(0, H * 0.55, 0, H);
+  og.addColorStop(0, "rgba(0,0,0,0)"); og.addColorStop(1, "rgba(0,0,0,.78)");
+  ctx.fillStyle = og; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+  const fs = Math.round(W * 0.042);
+  ctx.font = "700 " + fs + "px system-ui, sans-serif";
+  const lines = wrapText(ctx, sc.text, W * 0.86).slice(0, 5);
+  lines.forEach((ln, i) => { ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 8; ctx.fillText(ln, W / 2, H * 0.97 - (lines.length - 1 - i) * fs * 1.35); });
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(252,213,53,.95)"; ctx.fillRect(0, H - 6, W * ((idx + t01) / total), 6);
+}
+$("btnRender").onclick = async () => {
+  const scenes = state.scenes.filter(s => s.text.trim());
+  if (!scenes.length) { setStatus("Belum ada adegan. Pecah naskah dulu."); return; }
+  const btn = $("btnRender"); btn.disabled = true;
+  const prog = $("prog"); prog.style.display = ""; prog.value = 0;
+  try {
+    const ratio = $("ratio").value;
+    const [W, H] = ratio === "9:16" ? [720, 1280] : ratio === "1:1" ? [900, 900] : [1280, 720];
+    const actx = new (window.AudioContext || window.webkitAudioContext)();
+    const mode = $("voiceMode").value;
+    let buffers = [], durations = [];
+    if (mode === "tts") {
+      for (let i = 0; i < scenes.length; i++) { setStatus("Membuat narasi adegan " + (i+1) + "/" + scenes.length + "..."); const b = await geminiTTS(scenes[i].text, actx); buffers.push(b); durations.push(b.duration + 0.25); }
+    } else if (mode === "upload") {
+      if (!state.voiceUrl) throw new Error("Unggah dulu file narasinya.");
+      const ab = await (await fetch(state.voiceUrl)).arrayBuffer();
+      const full = await actx.decodeAudioData(ab);
+      const totalWords = scenes.reduce((a, s) => a + wordsOf(s.text), 0) || scenes.length;
+      scenes.forEach(s => durations.push(full.duration * (wordsOf(s.text) || 1) / totalWords));
+      buffers = [full];
+    } else {
+      durations = scenes.map(s => estDur(s.text));
+    }
+    const total = durations.reduce((a, b) => a + b, 0);
+    setStatus("Render berjalan ±" + Math.round(total) + " detik. Jangan pindah tab.");
+    const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+    const cctx = canvas.getContext("2d");
+    const dest = actx.createMediaStreamDestination();
+    const stream = canvas.captureStream(30);
+    dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    let mime = "video/webm;codecs=vp9,opus"; if (!MediaRecorder.isTypeSupported(mime)) mime = "video/webm";
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => rec.onstop = res);
+    if (mode === "tts") { let at = actx.currentTime + 0.15; buffers.forEach((b, i) => { const src = actx.createBufferSource(); src.buffer = b; src.connect(dest); src.connect(actx.destination); src.start(at); at += durations[i]; }); }
+    if (mode === "upload") { const src = actx.createBufferSource(); src.buffer = buffers[0]; src.connect(dest); src.connect(actx.destination); src.start(actx.currentTime + 0.15); }
+    rec.start(250);
+    const t0 = performance.now();
+    await new Promise(resolve => {
+      function frame() {
+        const el = (performance.now() - t0) / 1000;
+        let acc = 0, idx = 0;
+        while (idx < scenes.length - 1 && el > acc + durations[idx]) { acc += durations[idx]; idx++; }
+        const t01 = Math.min(1, (el - acc) / durations[idx]);
+        drawScene(cctx, W, H, scenes[idx], t01, idx, scenes.length);
+        prog.value = Math.min(100, el / total * 100);
+        if (el < total) setTimeout(frame, 33); else resolve();
+      }
+      frame();
+    });
+    rec.stop(); await done; await actx.close();
+    const blob = new Blob(chunks, { type: "video/webm" });
+    const url = URL.createObjectURL(blob);
+    $("preview").src = url; $("btnDownload").href = url;
+    $("result").style.display = "";
+    setStatus("Selesai! Video " + Math.round(total) + " detik, " + (blob.size / 1048576).toFixed(1) + " MB. Putar untuk memeriksa, lalu unduh.");
+  } catch(e){ setStatus("Render gagal: " + e.message); }
+  prog.style.display = "none"; btn.disabled = false;
+};
+</script>
+</body>
+</html>
