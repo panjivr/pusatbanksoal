@@ -35,7 +35,13 @@
     try {const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&allowedSources.has(u.hostname)?u.href:null;}catch{return null;}
   }
   function streamUrl(raw) {
-    try {const u=new URL(raw);return u.origin==='https://livepantau.semarangkota.go.id'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/[0-9a-f-]{36}\/index\.m3u8$/i.test(u.pathname)?u.href:null;}catch{return null;}
+    try {
+      const u=new URL(raw);
+      if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)return null;
+      if(u.origin==='https://livepantau.semarangkota.go.id')return /^\/[0-9a-f-]{36}\/index\.m3u8$/i.test(u.pathname)?u.href:null;
+      const official=new Set(['https://jmlive.jasamarga.com','https://cctvastra.lintasmarga.com','https://cctvbakter.my.id:2017']);
+      return official.has(u.origin)&&/\.m3u8$/i.test(u.pathname)?u.href:null;
+    }catch{return null;}
   }
   function validate(r) {
     const source=sourceUrl(r?.source);
@@ -43,7 +49,7 @@
     const hasPoint=Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&r.lat>= -12&&r.lat<=9&&r.lon>=94&&r.lon<=142;
     if(r.mode==='hls'&&!hasPoint)return null;
     const stream=r.mode==='hls'?streamUrl(r.stream):null;
-    return {id:r.id,name:String(r.name).slice(0,120),city:String(r.city||'').slice(0,80),region:String(r.region||'').slice(0,80),lat:hasPoint?r.lat:null,lon:hasPoint?r.lon:null,mode:stream?'hls':'portal',provider:String(r.provider||'').slice(0,100),source,stream};
+    return {id:r.id,name:String(r.name).slice(0,120),city:String(r.city||'').slice(0,80),region:String(r.region||'').slice(0,80),lat:hasPoint?r.lat:null,lon:hasPoint?r.lon:null,approximate:r.approximate===true,mode:stream?'hls':'portal',provider:String(r.provider||'').slice(0,100),source,stream};
   }
   function setCenter(a,b,z=zoom){
     lon=((a+180)%360+360)%360-180;lat=Math.max(-83,Math.min(83,b));zoom=Math.min(MAX_ZOOM,Math.max(.56,z));redraw();
@@ -120,7 +126,7 @@
   function details(r) {
     resetVideo();
     $('gc-camera').textContent=r.name;$('gc-badge').textContent=label(r.mode);
-    $('gc-meta').textContent=r.city+' · '+r.region+' · '+r.provider+(r.mode==='portal'?(r.lat===null?' · Lokasi kamera tidak tersedia untuk peta Bekal.':' · Titik wilayah; lokasi kamera ada di portal.'):'');
+    $('gc-meta').textContent=r.city+' · '+r.region+' · '+r.provider+(r.mode==='portal'?(r.lat===null?' · Lokasi kamera tidak tersedia untuk peta Bekal.':' · Titik wilayah; lokasi kamera ada di portal.') :r.approximate?' · Titik mewakili ruas. Posisi pastinya lihat nomor KM dari operator.':'');
     const wrapper=$('gc-actions');wrapper.replaceChildren();
     if(r.stream){
       const b=element('button','Putar CCTV di sini');b.type='button';b.addEventListener('click',()=>play(r));wrapper.append(b);
