@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Faceless Studio — Bikin Video Faceless Gratis di Bekal</title>
   <meta name="description" content="Studio video faceless milik Bekal: naskah otomatis, gambar AI, narasi, render video, potong video panjang jadi Shorts, kloning gaya, dan pabrik konten otomatis. Gratis, kunci API milikmu sendiri, semua proses di browsermu.">
   <link rel="canonical" href="https://pusatbanksoal.id/faceless-studio.html">
@@ -16,51 +17,102 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/style.css">
   <style>
-    .fs-wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
-    .fs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-    .fs-back{color:var(--accent2,#5b8cff);text-decoration:none;font-weight:600;font-size:.95rem}
-    .fs-head h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.2em 0 .15em}
-    .fs-head p{color:var(--muted,#94a3b8);margin:0 0 18px;line-height:1.6}
-    .fs-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-    .fs-tabs button{cursor:pointer;border:1px solid var(--border,rgba(255,255,255,.14));background:rgba(255,255,255,.03);color:inherit;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.9rem}
-    .fs-tabs button.active{background:var(--primary,#fcd535);color:#111;border-color:transparent}
-    .fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    :root{color-scheme:dark light}
+    .fs-wrap{--fs-border:var(--hair-dark,#26304a);--fs-panel-border:var(--hair-soft,#1c2438);max-width:1240px;margin:0 auto;padding:24px 20px 72px}
+    .fs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+    .fs-back{color:var(--accent-ink,var(--accent2));text-decoration:none;font-weight:700;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+    .fs-back:hover{text-decoration:underline;text-underline-offset:4px}
+    .fs-head{max-width:860px}
+    .fs-head h1{font-size:clamp(2rem,5vw,3.35rem);margin:.18em 0 .22em;letter-spacing:-1.2px}
+    .fs-head p{color:var(--muted-strong,#aeb6c6);margin:0;line-height:1.7;font-size:1rem;max-width:760px}
+    .fs-highlights{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 20px}
+    .fs-highlights span{display:inline-flex;align-items:center;min-height:34px;padding:7px 11px;border:1px solid var(--fs-border);border-radius:999px;background:var(--card);color:var(--muted-strong);font-size:.82rem;font-weight:650}
+    .fs-highlights b{color:var(--on-dark);margin-right:5px}
+    .fs-tabs{position:sticky;top:12px;z-index:40;display:flex;gap:6px;margin-bottom:16px;padding:6px;overflow-x:auto;scrollbar-width:none;background:var(--card);background:color-mix(in srgb,var(--canvas) 88%,transparent);border:1px solid var(--fs-border);border-radius:999px;backdrop-filter:blur(16px) saturate(140%);box-shadow:var(--sh-md)}
+    .fs-tabs::-webkit-scrollbar{display:none}
+    .fs-tabs button{flex:1 0 auto;min-height:44px;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--body);border-radius:999px;padding:10px 16px;font:inherit;font-weight:750;font-size:.9rem;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease}
+    .fs-tabs button:hover{background:var(--primary-soft);color:var(--on-dark)}
+    .fs-tabs button:active{transform:scale(.98)}
+    .fs-tabs button.active{background:var(--primary);color:var(--on-primary,#fff);border-color:transparent;box-shadow:var(--sh-sm)}
+    .fs-tabs button:focus-visible,.fs-btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+    .fs-guide{display:grid;grid-template-columns:minmax(230px,.75fr) 2fr;gap:22px;align-items:center;padding:20px;margin-bottom:16px;border:1px solid var(--fs-border);border-radius:var(--r-xl,16px);background:var(--grad-surface)}
+    .fs-guide h2{font-size:1.25rem;letter-spacing:-.35px;margin:0 0 6px}
+    .fs-guide p{color:var(--muted-strong);line-height:1.6;margin:0}
+    .fs-next{margin-top:10px!important;padding:10px 12px;border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;color:var(--on-dark)!important;font-weight:650}
+    .fs-checklist{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0}
+    .fs-checklist li{display:flex;gap:9px;align-items:flex-start;min-width:0;padding:10px;border:1px solid var(--fs-panel-border);border-radius:12px;background:var(--card)}
+    .fs-checklist b{display:block;font-size:.86rem;color:var(--on-dark);line-height:1.3}
+    .fs-checklist small{display:block;color:var(--muted);font-size:.74rem;line-height:1.45;margin-top:2px}
+    .fs-step-dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--fs-border);color:var(--muted-strong);font-size:.78rem;font-weight:800}
+    .fs-checklist li[data-state="current"]{border-color:var(--primary)}
+    .fs-checklist li[data-state="current"] .fs-step-dot{border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .fs-checklist li[data-state="done"] .fs-step-dot{background:var(--primary);border-color:var(--primary);color:#fff}
+    .fs-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.95fr);gap:16px;align-items:start}
+    .fs-column{display:grid;gap:16px;min-width:0}
+    .fs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .fs-panel{padding:20px;min-width:0}
+    .fs-panel h2{font-size:1.08rem;margin:0 0 8px;padding-bottom:10px;border-bottom:1px solid var(--fs-panel-border);letter-spacing:-.2px}
+    .fs-panel .sub{color:var(--muted-strong);font-size:.88rem;margin:0 0 14px;line-height:1.6}
+    .fs-panel label{display:block;font-size:.83rem;font-weight:750;color:var(--on-dark);margin:14px 0 6px}
+    .fs-panel textarea,.fs-panel input[type=text],.fs-panel input[type=password],.fs-panel select{width:100%;box-sizing:border-box;background:var(--elevated);border:1px solid var(--fs-border);border-radius:10px;color:var(--body);padding:11px 12px;font:inherit;font-size:.93rem;min-height:44px;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+    .fs-panel textarea{min-height:118px;resize:vertical;line-height:1.6}
+    .fs-panel input[type=file]{width:100%;box-sizing:border-box;min-height:44px;padding:7px;border:1px dashed var(--fs-border);border-radius:10px;background:var(--elevated);color:var(--muted-strong);font:inherit;font-size:.88rem}
+    .fs-panel input[type=file]::file-selector-button{border:1px solid var(--fs-border);background:var(--card);color:var(--on-dark);border-radius:8px;padding:8px 11px;margin-right:10px;font:inherit;font-weight:700;cursor:pointer}
+    .fs-panel textarea:focus,.fs-panel input:focus,.fs-panel select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .fs-panel textarea::placeholder,.fs-panel input::placeholder{color:var(--muted);opacity:.85}
+    .fs-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+    .fs-row>*{flex:1 1 150px;min-width:0}
+    .fs-btn{min-height:44px;cursor:pointer;border:1px solid var(--fs-border);background:var(--elevated);color:var(--on-dark);border-radius:10px;padding:10px 14px;font:inherit;font-weight:750;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;transition:border-color .15s ease,background .15s ease,transform .12s ease,opacity .15s ease}
+    .fs-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+    .fs-btn:active{transform:scale(.98)}
+    .fs-btn.primary{background:var(--primary);color:var(--on-primary,#fff);border-color:transparent;box-shadow:var(--sh-sm)}
+    .fs-btn.primary:hover{background:var(--primary-active);color:#fff}
+    .fs-btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+    .fs-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+    .fs-tpl button{position:relative;text-align:left;cursor:pointer;border:1px solid var(--fs-border);background:var(--elevated);color:inherit;border-radius:12px;padding:12px;font:inherit;min-height:112px;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+    .fs-tpl button:hover{transform:translateY(-1px);border-color:var(--primary)}
+    .fs-tpl button.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+    .fs-tpl button.active::after{content:"Aktif";position:absolute;top:9px;right:9px;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--primary)}
+    .fs-tpl b{display:block;font-size:.89rem;margin:0 34px 3px 0;color:var(--on-dark)}
+    .fs-tpl span{font-size:.76rem;color:var(--muted-strong);line-height:1.45;display:block}
+    .fs-scene{border:1px solid var(--fs-border);border-radius:14px;padding:14px;margin-bottom:11px;background:var(--card);transition:border-color .15s ease,box-shadow .15s ease}
+    .fs-scene:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .fs-scene header{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+    .fs-scene header b{font-size:.92rem;color:var(--on-dark)}
+    .fs-scene .dur{font-size:.78rem;color:var(--muted-strong);font-variant-numeric:tabular-nums}
+    .fs-scene textarea{min-height:78px}
+    .fs-scene .thumb{width:100%;height:164px;object-fit:cover;border-radius:10px;background:#0b1020;display:block}
+    .fs-scene .thumb-empty{height:132px;border-radius:10px;background:var(--elevated);border:1px dashed var(--fs-border);display:flex;align-items:center;justify-content:center;color:var(--muted-strong);font-size:.84rem;text-align:center;padding:0 14px;line-height:1.5}
+    .fs-empty{border:1px dashed var(--fs-border);border-radius:14px;padding:20px;text-align:center;background:var(--elevated)}
+    .fs-empty b{color:var(--on-dark);display:block;margin-bottom:5px}
+    .fs-empty p{color:var(--muted-strong);line-height:1.6;margin:0 auto 14px;max-width:430px}
+    .fs-status{font-size:.89rem;line-height:1.65;color:var(--muted-strong);white-space:pre-wrap}
+    .fs-status:empty{display:none}
+    progress{width:100%;height:9px;accent-color:var(--primary)}
+    video{width:100%;border-radius:14px;background:#000;max-height:72vh;object-fit:contain}
+    .fs-note{font-size:.83rem;color:var(--muted-strong);line-height:1.65}
+    .fs-note a{color:var(--accent-ink,var(--accent2))}
+    .fs-item{border:1px solid var(--fs-border);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+    .fs-item b{font-size:.93rem;color:var(--on-dark)}
+    .fs-item p{margin:4px 0 8px;color:var(--muted-strong);font-size:.86rem;line-height:1.6}
+    .fs-pal{display:flex;gap:6px;margin-top:9px}
+    .fs-pal i{width:22px;height:22px;border-radius:7px;display:block;border:1px solid var(--fs-border)}
+    canvas.thumbcv{width:100%;border-radius:14px;background:#000}
+    .fs-api{padding:0;overflow:hidden}
+    .fs-api summary{min-height:64px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px}
+    .fs-api summary::-webkit-details-marker{display:none}
+    .fs-api summary strong{display:block;color:var(--on-dark);font-size:1rem}
+    .fs-api summary small{display:block;color:var(--muted-strong);margin-top:3px;line-height:1.45}
+    .fs-api-state{flex:none;padding:6px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:.72rem;font-weight:800}
+    .fs-api-body{padding:0 20px 20px;border-top:1px solid var(--fs-panel-border)}
+    .fs-render-card{border-color:var(--primary)!important;box-shadow:var(--sh-glow)}
+    .fs-render-card #btnRender{width:100%;min-height:52px;font-size:1rem}
+    #renderStage:empty,#clipStage:empty,#batchStage:empty{display:none}
+    #renderStage canvas,#clipStage canvas,#batchStage canvas{width:100%;border-radius:14px;background:#000}
+    @media(max-width:1080px){.fs-workspace{grid-template-columns:1fr}.fs-guide{grid-template-columns:1fr}.fs-checklist{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:900px){.fs-grid{grid-template-columns:1fr}}
-    .fs-panel{padding:18px}
-    .fs-panel h2{font-size:1.05rem;margin:0 0 4px}
-    .fs-panel .sub{color:var(--muted,#94a3b8);font-size:.86rem;margin:0 0 12px;line-height:1.55}
-    .fs-panel label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 6px}
-    .fs-panel textarea,.fs-panel input[type=text],.fs-panel input[type=password],.fs-panel select{width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid var(--border,rgba(255,255,255,.12));border-radius:10px;color:inherit;padding:10px 12px;font:inherit;font-size:.92rem}
-    .fs-panel textarea{min-height:110px;resize:vertical;line-height:1.6}
-    .fs-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .fs-row>*{flex:1}
-    .fs-btn{cursor:pointer;border:1px solid var(--border,rgba(255,255,255,.16));background:rgba(255,255,255,.05);color:inherit;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:.9rem;display:inline-block;text-align:center;text-decoration:none}
-    .fs-btn:hover{border-color:var(--primary,#fcd535)}
-    .fs-btn.primary{background:var(--primary,#fcd535);color:#111;border-color:transparent}
-    .fs-btn:disabled{opacity:.45;cursor:not-allowed}
-    .fs-tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-    .fs-tpl button{text-align:left;cursor:pointer;border:1px solid var(--border,rgba(255,255,255,.12));background:rgba(255,255,255,.03);color:inherit;border-radius:10px;padding:10px;font:inherit}
-    .fs-tpl button.active{border-color:var(--primary,#fcd535);background:rgba(252,213,53,.08)}
-    .fs-tpl b{display:block;font-size:.88rem;margin-bottom:2px}
-    .fs-tpl span{font-size:.76rem;color:var(--muted,#94a3b8);line-height:1.4;display:block}
-    .fs-scene{border:1px solid var(--border,rgba(255,255,255,.1));border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
-    .fs-scene header{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
-    .fs-scene header b{font-size:.9rem}
-    .fs-scene .dur{font-size:.78rem;color:var(--muted,#94a3b8)}
-    .fs-scene textarea{min-height:64px}
-    .fs-scene .thumb{width:100%;height:130px;object-fit:cover;border-radius:8px;background:#111827;display:block}
-    .fs-scene .thumb-empty{height:130px;border-radius:8px;background:linear-gradient(135deg,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;color:var(--muted,#94a3b8);font-size:.82rem;text-align:center;padding:0 12px}
-    .fs-status{font-size:.88rem;line-height:1.6;color:var(--muted,#94a3b8);white-space:pre-wrap}
-    progress{width:100%;height:10px;accent-color:var(--primary,#fcd535)}
-    video{width:100%;border-radius:12px;background:#000}
-    .fs-note{font-size:.82rem;color:var(--muted,#94a3b8);line-height:1.65}
-    .fs-note a{color:var(--accent2,#5b8cff)}
-    .fs-item{border:1px solid var(--border,rgba(255,255,255,.1));border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
-    .fs-item b{font-size:.92rem}
-    .fs-item p{margin:4px 0 8px;color:var(--muted,#94a3b8);font-size:.85rem;line-height:1.55}
-    .fs-pal{display:flex;gap:6px;margin-top:6px}
-    .fs-pal i{width:22px;height:22px;border-radius:6px;display:block;border:1px solid rgba(255,255,255,.2)}
-    canvas.thumbcv{width:100%;border-radius:12px;background:#000}
+    @media(max-width:640px){.fs-wrap{padding:18px 14px 60px}.fs-tabs{top:8px;border-radius:18px}.fs-tabs button{flex:0 0 auto}.fs-guide{padding:16px}.fs-checklist{grid-template-columns:1fr 1fr}.fs-panel{padding:16px}.fs-api summary{padding:14px 16px}.fs-api-body{padding:0 16px 16px}.fs-row>*{flex-basis:100%}.fs-top{align-items:flex-start}.fs-head h1{font-size:2.15rem}.fs-scene .thumb{height:150px}}
+    @media(prefers-reduced-motion:reduce){.fs-tabs button,.fs-btn,.fs-tpl button,.fs-scene{transition:none}}
   </style>
 </head>
 <body>
@@ -73,19 +125,38 @@
       <span class="section-eyebrow">Studio Bekal</span>
       <h1>Faceless <span class="gradient-text">Studio</span></h1>
       <p>Mesin video faceless milik Bekal sendiri — naskah, gambar, narasi, render, potong Shorts, kloning gaya, sampai pabrik konten. Semua di browsermu, tanpa langganan, tanpa unggah ke server mana pun.</p>
+      <div class="fs-highlights" aria-label="Keunggulan utama">
+        <span><b>5</b> mode studio</span><span><b>3</b> rasio video</span><span><b>WebM · MP4 · SRT</b> hasil akhir</span><span><b>100%</b> proses di browser</span>
+      </div>
     </div>
 
-    <nav class="fs-tabs" id="tabs">
-      <button type="button" data-tab="buat" class="active">Buat Video</button>
-      <button type="button" data-tab="klip">Potong Shorts</button>
-      <button type="button" data-tab="gaya">Kloning Gaya</button>
-      <button type="button" data-tab="pabrik">Pabrik &amp; Otomasi</button>
-      <button type="button" data-tab="thumb">Thumbnail</button>
+    <nav class="fs-tabs" id="tabs" role="tablist" aria-label="Mode Faceless Studio">
+      <button type="button" role="tab" aria-selected="true" data-tab="buat" class="active">Buat Video</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="klip">Potong Shorts</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="gaya">Kloning Gaya</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pabrik">Pabrik &amp; Otomasi</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="thumb">Thumbnail</button>
     </nav>
 
     <!-- ============ TAB BUAT ============ -->
-    <div id="tab-buat">
-      <div class="fs-grid">
+    <div id="tab-buat" role="tabpanel">
+      <section class="fs-guide" aria-labelledby="fsGuideTitle">
+        <div>
+          <span class="section-eyebrow">Alur tercepat</span>
+          <h2 id="fsGuideTitle">Dari naskah sampai video jadi</h2>
+          <p>Ikuti urutan di bawah. Gambar AI dan suara AI itu pilihan — tanpa kunci pun video tetap bisa dibuat dari bahanmu sendiri.</p>
+          <p class="fs-next" id="flowNext" aria-live="polite">Langkah berikutnya: tulis topik atau tempel naskah.</p>
+        </div>
+        <ol class="fs-checklist" aria-label="Kemajuan pembuatan video">
+          <li data-flow-step="script" data-state="current"><span class="fs-step-dot">1</span><div><b>Naskah</b><small id="flowScriptText">Belum ada naskah</small></div></li>
+          <li data-flow-step="scenes" data-state="todo"><span class="fs-step-dot">2</span><div><b>Adegan</b><small id="flowScenesText">Belum dipecah</small></div></li>
+          <li data-flow-step="visual" data-state="todo"><span class="fs-step-dot">3</span><div><b>Visual</b><small id="flowVisualText">Menunggu adegan</small></div></li>
+          <li data-flow-step="audio" data-state="todo"><span class="fs-step-dot">4</span><div><b>Suara</b><small id="flowAudioText">Pilih mode narasi</small></div></li>
+          <li data-flow-step="render" data-state="todo"><span class="fs-step-dot">5</span><div><b>Render</b><small id="flowRenderText">Belum siap</small></div></li>
+        </ol>
+      </section>
+      <div class="fs-workspace">
+        <div class="fs-column">
         <section class="card fs-panel">
           <h2>1. Template gaya</h2>
           <p class="sub">Template mengunci gaya gambar dan gaya bahasa. Pilih satu, atau simpan gayamu sendiri.</p>
@@ -95,16 +166,18 @@
             <input type="text" id="tplName" placeholder="Nama template, mis. Sejarah Stickman">
             <button class="fs-btn" id="tplSave" type="button">Simpan gaya aktif</button>
           </div>
-
-          <h2 style="margin-top:26px">2. Karakter konsisten</h2>
+        </section>
+        <section class="card fs-panel">
+          <h2>2. Karakter konsisten</h2>
           <p class="sub">Jelaskan tokoh utamamu sekali; keterangannya disisipkan ke semua gambar agar tokohnya tidak berubah-ubah.</p>
           <label for="charDesc">Deskripsi karakter</label>
           <textarea id="charDesc" style="min-height:64px" placeholder="Mis. Stickman bernama Nara, topi merah, kaus kuning, ekspresi polos"></textarea>
           <label for="charFile">Foto referensi karakter (opsional)</label>
           <input type="file" id="charFile" accept="image/*">
           <p class="fs-note" id="charMeta">Belum ada referensi.</p>
-
-          <h2 style="margin-top:26px">3. Topik &amp; naskah</h2>
+        </section>
+        <section class="card fs-panel">
+          <h2>3. Topik &amp; naskah</h2>
           <p class="sub">Tempel naskah jadi, atau tulis topik lalu biarkan AI menyusun naskahnya (perlu kunci API).</p>
           <label for="topic">Topik / brief</label>
           <input type="text" id="topic" placeholder="Mis. Kisah manusia purba pertama kali menemukan api">
@@ -115,9 +188,11 @@
             <button class="fs-btn primary" id="btnScenes" type="button">Pecah jadi adegan</button>
           </div>
           <p class="fs-note" id="scriptMeta">0 kata</p>
-
-          <h2 style="margin-top:26px">4. Kunci API (milikmu, tersimpan di browser ini saja)</h2>
-          <p class="sub">Tanpa kunci pun studio jalan: tempel naskah, unggah gambar dan narasimu sendiri, render tetap bisa.</p>
+        </section>
+        <details class="card fs-panel fs-api" id="apiSettings">
+          <summary><span><strong>4. Kunci API &amp; proyek</strong><small>Opsional — hanya untuk naskah, gambar, dan suara AI.</small></span><span class="fs-api-state" id="apiState">Mode tanpa kunci</span></summary>
+          <div class="fs-api-body">
+          <p class="sub">Kunci hanya tersimpan di browser ini dan dikirim langsung ke penyedia AI. Tanpa kunci pun kamu tetap bisa memakai naskah, gambar, dan narasi unggahan sendiri.</p>
           <label for="orKey">OpenRouter API key — naskah &amp; gambar AI</label>
           <input type="password" id="orKey" placeholder="sk-or-..." autocomplete="off">
           <label for="gmKey">Google Gemini API key — suara narasi AI (TTS)</label>
@@ -130,8 +205,10 @@
             <button class="fs-btn" id="btnExportProj" type="button">Ekspor proyek (JSON)</button>
             <label class="fs-btn" style="margin:0">Impor proyek<input type="file" id="importProj" accept=".json,application/json" style="display:none"></label>
           </div>
-        </section>
-
+          </div>
+        </details>
+        </div>
+        <div class="fs-column fs-side">
         <section class="card fs-panel">
           <h2>5. Narasi &amp; musik</h2>
           <p class="sub">Pilih sumber suara video dan musik latar opsional.</p>
@@ -157,16 +234,18 @@
           <input type="file" id="musicFile" accept="audio/*">
           <label for="musicVol">Volume musik</label>
           <select id="musicVol"><option value="0.08">Sangat pelan</option><option value="0.15" selected>Sedang</option><option value="0.25">Terdengar jelas</option></select>
-
-          <h2 style="margin-top:26px">6. Adegan</h2>
+        </section>
+        <section class="card fs-panel">
+          <h2>6. Adegan</h2>
           <p class="sub">Setiap adegan: satu potong naskah + satu gambar. Gambar bisa dibuat AI, diunggah, atau dibiarkan sebagai latar grafis bergerak.</p>
           <div id="sceneList"></div>
           <div class="fs-row">
             <button class="fs-btn" id="btnImages" type="button">Buat semua gambar (AI)</button>
             <button class="fs-btn" id="btnAddScene" type="button">+ Adegan kosong</button>
           </div>
-
-          <h2 style="margin-top:26px">7. Render</h2>
+        </section>
+        <section class="card fs-panel fs-render-card">
+          <h2>7. Render</h2>
           <p class="sub">Render berjalan langsung di browser (waktu render = lama video). Hasil WebM diterima YouTube dan TikTok; tombol MP4 mengubahnya jadi MP4.</p>
           <label for="ratio">Rasio</label>
           <select id="ratio">
@@ -178,7 +257,7 @@
             <button class="fs-btn primary" id="btnRender" type="button">Render video</button>
           </div>
           <p style="margin-top:12px"><progress id="prog" value="0" max="100" style="display:none"></progress></p>
-          <p class="fs-status" id="status">Siap. Mulai dari naskah di panel kiri.</p>
+          <p class="fs-status" id="status">Siap. Mulai dari template dan naskah.</p>
           <div id="renderStage" style="margin-top:10px"></div>
           <div id="result" style="display:none">
             <video id="preview" controls playsinline></video>
@@ -191,11 +270,13 @@
           </div>
           <p class="fs-note" style="margin-top:14px">Kunci API hanya tersimpan di penyimpanan lokal browser ini dan dikirim langsung ke penyedia (OpenRouter / Google) — tidak pernah ke server Bekal.</p>
         </section>
+        </div>
       </div>
+
     </div>
 
     <!-- ============ TAB KLIP ============ -->
-    <div id="tab-klip" style="display:none">
+    <div id="tab-klip" role="tabpanel" style="display:none">
       <div class="fs-grid">
         <section class="card fs-panel">
           <h2>Potong video panjang jadi Shorts</h2>
@@ -222,7 +303,7 @@
         <section class="card fs-panel">
           <h2>Daftar potongan</h2>
           <p class="sub">Render berjalan satu per satu dalam waktu nyata. Unduh tiap Short setelah jadi, atau biarkan terunduh otomatis.</p>
-          <div id="clipList"></div>
+          <div id="clipList"><div class="fs-empty"><b>Belum ada potongan</b><p>Unggah video sumber, pilih target durasi, lalu klik Analisis &amp; buat daftar potongan.</p></div></div>
           <div class="fs-row">
             <button class="fs-btn primary" id="btnRenderClips" type="button" disabled>Render semua Short</button>
           </div>
@@ -235,7 +316,7 @@
     </div>
 
     <!-- ============ TAB GAYA ============ -->
-    <div id="tab-gaya" style="display:none">
+    <div id="tab-gaya" role="tabpanel" style="display:none">
       <div class="fs-grid">
         <section class="card fs-panel">
           <h2>Kloning gaya dari video contoh</h2>
@@ -260,7 +341,7 @@
     </div>
 
     <!-- ============ TAB PABRIK ============ -->
-    <div id="tab-pabrik" style="display:none">
+    <div id="tab-pabrik" role="tabpanel" style="display:none">
       <div class="fs-grid">
         <section class="card fs-panel">
           <h2>Pabrik konten</h2>
@@ -292,7 +373,7 @@
     </div>
 
     <!-- ============ TAB THUMBNAIL ============ -->
-    <div id="tab-thumb" style="display:none">
+    <div id="tab-thumb" role="tabpanel" style="display:none">
       <div class="fs-grid">
         <section class="card fs-panel">
           <h2>Buat thumbnail</h2>
@@ -331,8 +412,9 @@ const TEMPLATES = [
 /* ===== tab ===== */
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button[data-tab]"); if (!b) return;
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("#tabs button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b ? "true" : "false"); });
   ["buat","klip","gaya","pabrik","thumb"].forEach(t => $("tab-" + t).style.display = t === b.dataset.tab ? "" : "none");
+  try { history.replaceState(null, "", "#" + b.dataset.tab); } catch(e) {}
   if (b.dataset.tab === "gaya") renderCloneList();
   if (b.dataset.tab === "pabrik") renderAutos();
   if (b.dataset.tab === "thumb") drawThumb();
@@ -428,6 +510,12 @@ $("btnAddScene").onclick = () => { state.scenes.push({ text:"", prompt: charProm
 /* ===== adegan ===== */
 function renderScenes(){
   const box = $("sceneList"); box.innerHTML = "";
+  if (!state.scenes.length) {
+    const empty = document.createElement("div"); empty.className = "fs-empty";
+    empty.innerHTML = "<b>Belum ada adegan</b><p>Tempel naskah di panel 3, lalu klik Pecah jadi adegan. Kamu juga bisa mulai dari satu adegan kosong.</p>";
+    const add = document.createElement("button"); add.className = "fs-btn"; add.type = "button"; add.textContent = "+ Tambah adegan kosong";
+    add.onclick = () => $("btnAddScene").click(); empty.appendChild(add); box.appendChild(empty); return;
+  }
   state.scenes.forEach((sc, i) => {
     const d = document.createElement("div"); d.className = "fs-scene";
     d.innerHTML = "<header><b>Adegan " + (i+1) + "</b><span class='dur'>±" + estDur(sc.text).toFixed(1) + " dtk</span></header>";
@@ -782,6 +870,7 @@ $("btnAnalyzeClip").onclick = async () => {
 };
 function renderClipList(){
   const box = $("clipList"); box.innerHTML = "";
+  if (!state.clips.length) { box.innerHTML = "<div class='fs-empty'><b>Belum ada potongan</b><p>Unggah video sumber, pilih target durasi, lalu klik Analisis &amp; buat daftar potongan.</p></div>"; return; }
   state.clips.forEach(([a, b], i) => {
     const d = document.createElement("div"); d.className = "fs-item";
     d.innerHTML = "<b>Short " + (i+1) + "</b><p>" + fmtTime(a) + " – " + fmtTime(b) + " (" + Math.round(b - a) + " detik)</p>";
@@ -1062,6 +1151,62 @@ $("btnThumbDraw").onclick = drawThumb;
 $("thumbTitle").addEventListener("input", drawThumb);
 $("thumbAccent").addEventListener("change", drawThumb);
 drawThumb();
+</script>
+
+<script>
+"use strict";
+/* ===== UX v3: panduan alur, status, dan pencegahan salah langkah ===== */
+document.querySelectorAll(".fs-status").forEach(el => el.setAttribute("aria-live", "polite"));
+function setFlowStep(name, stateName, text){
+  const li = document.querySelector('[data-flow-step="' + name + '"]'); if (!li) return;
+  li.dataset.state = stateName;
+  const dot = li.querySelector(".fs-step-dot");
+  if (dot) dot.textContent = stateName === "done" ? "✓" : ({script:"1",scenes:"2",visual:"3",audio:"4",render:"5"})[name];
+  const small = li.querySelector("small"); if (small && text) small.textContent = text;
+}
+function syncVoiceFields(){
+  const mode = $("voiceMode") ? $("voiceMode").value : "tts";
+  const voice = $("voiceName"); const label = document.querySelector('label[for="voiceName"]');
+  const show = mode === "tts";
+  if (voice) voice.style.display = show ? "" : "none";
+  if (label) label.style.display = show ? "" : "none";
+}
+function syncFacelessUx(){
+  if (!$("script") || !$("voiceMode")) return;
+  syncVoiceFields();
+  const words = wordsOf($("script").value || "");
+  const scenes = state.scenes.filter(sc => (sc.text || "").trim());
+  const withImages = scenes.filter(sc => sc.img || sc.imgObj).length;
+  const mode = $("voiceMode").value;
+  let audioReady = false, audioText = "Pilih mode narasi";
+  if (mode === "silent") { audioReady = true; audioText = "Tanpa suara — teks berjalan"; }
+  else if (mode === "upload") { audioReady = !!state.voiceUrl; audioText = state.voiceUrl ? "Narasi unggahan siap" : "Unggah file narasi dulu"; }
+  else { audioReady = !!$("gmKey").value.trim(); audioText = audioReady ? "Suara AI Gemini siap" : "Perlu kunci Gemini"; }
+  setFlowStep("script", words ? "done" : "current", words ? words + " kata · ±" + Math.round(words / 2.6) + " detik" : "Belum ada naskah");
+  setFlowStep("scenes", scenes.length ? "done" : (words ? "current" : "todo"), scenes.length ? scenes.length + " adegan siap" : (words ? "Klik Pecah jadi adegan" : "Belum dipecah"));
+  setFlowStep("visual", scenes.length ? "done" : "todo", scenes.length ? (withImages ? withImages + "/" + scenes.length + " gambar · sisanya grafis" : "Latar grafis siap") : "Menunggu adegan");
+  setFlowStep("audio", audioReady ? "done" : (scenes.length ? "current" : "todo"), audioText);
+  const renderReady = !!scenes.length && audioReady;
+  setFlowStep("render", renderReady ? "current" : "todo", renderReady ? "Siap dirender" : "Belum siap");
+  const next = $("flowNext");
+  if (next) next.textContent = !words ? "Langkah berikutnya: tulis topik atau tempel naskah." : !scenes.length ? "Langkah berikutnya: klik Pecah jadi adegan." : !audioReady ? "Langkah berikutnya: isi kunci Gemini, unggah narasi, atau pilih mode tanpa suara." : "Siap render. Periksa adegan, lalu klik Render video.";
+  if ($("btnRender")) $("btnRender").disabled = !scenes.length;
+  if ($("btnImages")) $("btnImages").disabled = !scenes.length;
+  if ($("btnAnalyzeClip")) $("btnAnalyzeClip").disabled = !state.clipUrl;
+  const apiState = $("apiState");
+  if (apiState) {
+    const hasOr = !!$("orKey").value.trim(), hasGm = !!$("gmKey").value.trim();
+    apiState.textContent = hasOr && hasGm ? "AI lengkap tersimpan" : (hasOr || hasGm ? "Sebagian tersimpan" : "Mode tanpa kunci");
+  }
+}
+["script","voiceMode","orKey","gmKey","topic"].forEach(id => { if ($(id)) $(id).addEventListener("input", syncFacelessUx); });
+["voiceMode","orKey","gmKey","voiceFile","clipFile"].forEach(id => { if ($(id)) $(id).addEventListener("change", syncFacelessUx); });
+setInterval(syncFacelessUx, 800);
+syncFacelessUx();
+const wantedTab = (location.hash || "").replace("#", "");
+if (["buat","klip","gaya","pabrik","thumb"].includes(wantedTab) && wantedTab !== "buat") {
+  const btn = document.querySelector('button[data-tab="' + wantedTab + '"]'); if (btn) btn.click();
+}
 </script>
 </body>
 </html>
