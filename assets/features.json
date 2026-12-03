@@ -206,12 +206,12 @@
   {
     "url": "pantau-global.html",
     "name": "Pantau Global OSINT",
-    "description": "Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.",
+    "description": "Jelajahi gempa, kejadian alam, citra NASA, satelit cuaca, bandara dan pelabuhan publik melalui peta data terbuka Bekal.",
     "group": "studio",
-    "title": "Pantau Global OSINT: Gempa dan Kejadian Alam",
+    "title": "Pantau Global OSINT: Peta Data Terbuka dan Atlas",
     "icon": "scan",
     "new": true,
-    "landing_description": "Peta interaktif gempa dan kejadian alam dengan bukti dari USGS dan NASA."
+    "landing_description": "Peta gempa, kejadian alam, citra satelit, dan atlas sumber publik."
   },
   {
     "url": "video-faceless.html",

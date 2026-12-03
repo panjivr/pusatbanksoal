@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pantau Global OSINT: Gempa dan Kejadian Alam | Bekal</title>
-<meta name="description" content="Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.">
+<title>Pantau Global OSINT: Peta Data Terbuka dan Atlas | Bekal</title>
+<meta name="description" content="Jelajahi gempa, kejadian alam, citra NASA, satelit cuaca, bandara dan pelabuhan publik melalui peta data terbuka Bekal.">
 <meta name="feature:group" content="studio">
 <meta name="feature:icon" content="scan">
 <link rel="canonical" href="https://pusatbanksoal.id/pantau-global.html">
@@ -13,19 +13,20 @@
 <link rel="stylesheet" href="assets/pantau-global.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+<script src="assets/pantau-global-atlas.js" defer></script>
 <script src="assets/pantau-global.js" defer></script>
-<meta property="og:title" content="Pantau Global OSINT: Gempa dan Kejadian Alam | Bekal">
-<meta property="og:description" content="Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.">
+<meta property="og:title" content="Pantau Global OSINT: Peta Data Terbuka dan Atlas | Bekal">
+<meta property="og:description" content="Jelajahi gempa, kejadian alam, citra NASA, satelit cuaca, bandara dan pelabuhan publik melalui peta data terbuka Bekal.">
 <meta property="og:url" content="https://pusatbanksoal.id/pantau-global.html">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Bekal">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://pusatbanksoal.id/assets/og-bekal.png">
-<meta name="twitter:title" content="Pantau Global OSINT: Gempa dan Kejadian Alam | Bekal">
-<meta name="twitter:description" content="Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.">
+<meta name="twitter:title" content="Pantau Global OSINT: Peta Data Terbuka dan Atlas | Bekal">
+<meta name="twitter:description" content="Jelajahi gempa, kejadian alam, citra NASA, satelit cuaca, bandara dan pelabuhan publik melalui peta data terbuka Bekal.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pusatbanksoal.id/assets/og-bekal.png">
-<script id="feature-seo" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://pusatbanksoal.id/pantau-global.html#page","url":"https://pusatbanksoal.id/pantau-global.html","name":"Pantau Global OSINT: Gempa dan Kejadian Alam","description":"Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.","inLanguage":"id-ID","isPartOf":{"@id":"https://pusatbanksoal.id/#website"},"publisher":{"@id":"https://pusatbanksoal.id/#org"},"breadcrumb":{"@id":"https://pusatbanksoal.id/pantau-global.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://pusatbanksoal.id/pantau-global.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://pusatbanksoal.id/"},{"@type":"ListItem","position":2,"name":"Pantau Global OSINT","item":"https://pusatbanksoal.id/pantau-global.html"}]}]}</script>
+<script id="feature-seo" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://pusatbanksoal.id/pantau-global.html#page","url":"https://pusatbanksoal.id/pantau-global.html","name":"Pantau Global OSINT: Peta Data Terbuka dan Atlas","description":"Jelajahi gempa, kejadian alam, citra NASA, satelit cuaca, bandara dan pelabuhan publik melalui peta data terbuka Bekal.","inLanguage":"id-ID","isPartOf":{"@id":"https://pusatbanksoal.id/#website"},"publisher":{"@id":"https://pusatbanksoal.id/#org"},"breadcrumb":{"@id":"https://pusatbanksoal.id/pantau-global.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://pusatbanksoal.id/pantau-global.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://pusatbanksoal.id/"},{"@type":"ListItem","position":2,"name":"Pantau Global OSINT","item":"https://pusatbanksoal.id/pantau-global.html"}]}]}</script>
 </head>
 <body>
 <main class="pg">
@@ -33,7 +34,7 @@
     <a href="index.html">← Kembali ke Bekal</a>
     <span class="pg-tag">PETA DATA TERBUKA</span>
     <h1>Pantau Global OSINT</h1>
-    <p>Lacak gempa dan kejadian alam dari satu dasbor. Buka sumber asli untuk melihat dasar setiap temuan.</p>
+    <p>Jelajahi gempa, kejadian alam, citra satelit, dan simpul transportasi sipil. Setiap layer diberi label sesuai jenis dan umur datanya.</p>
   </header>
   <noscript>Aktifkan JavaScript untuk membuka peta dan daftar kejadian, atau gunakan tautan sumber di bawah.</noscript>
   <section class="pg-panel" aria-labelledby="pg-view">
@@ -45,6 +46,25 @@
       <label>Wilayah <select id="pg-area"><option value="world">Dunia</option><option value="id">Sekitar Indonesia</option></select></label>
       <label>Jenis kejadian <select id="pg-type"><option value="all">Semua sumber</option><option value="usgs">Gempa USGS</option><option value="eonet">Kejadian alam NASA</option></select></label>
     </div>
+    <fieldset class="pg-layer-panel" id="pg-atlas">
+      <legend>Layer atlas</legend>
+      <div class="pg-filters">
+        <label>Peta dasar <select id="pg-basemap"><option value="streets">Peta jalan (OpenStreetMap)</option><option value="imagery">Citra satelit (NASA)</option></select></label>
+        <label>Tanggal citra (UTC) <input id="pg-image-date" type="date"></label>
+        <label>Cari kejadian <input id="pg-search" type="search" placeholder="Contoh: Indonesia" maxlength="100"></label>
+      </div>
+      <div class="pg-layer-toggles">
+        <label><input id="pg-airports" type="checkbox"> Bandara sipil</label>
+        <label><input id="pg-ports" type="checkbox"> Pelabuhan sipil</label>
+        <label><input id="pg-sun" type="checkbox"> Posisi Matahari</label>
+        <label><input id="pg-fire" type="checkbox"> Hanya kejadian kebakaran</label>
+        <label><input id="pg-weather" type="checkbox"> Peringatan cuaca AS</label>
+        <label><input id="pg-satellite" type="checkbox"> Orbit satelit cuaca</label>
+      </div>
+      <p id="pg-atlas-status" role="status">Bandara dan pelabuhan adalah titik referensi, bukan posisi kendaraan.</p>
+      <p id="pg-satellite-status" role="status"></p>
+      <p id="pg-weather-status" role="status"></p>
+    </fieldset>
     <div id="pg-map" aria-label="Peta interaktif kejadian alam"></div>
     <p id="pg-map-status" role="status" hidden>Peta dasar tidak tersedia. Detail kejadian tetap bisa dilihat di daftar.</p>
     <ul id="pg-sources" class="pg-sources" aria-label="Status sumber"></ul>
@@ -54,6 +74,22 @@
     <p>Daftar menampilkan hingga 60 kejadian terbaru sesuai pilihanmu. Klik nama kejadian untuk menemukan titiknya di peta.</p>
     <p id="pg-result" role="status"></p>
     <ul id="pg-list" class="pg-list"></ul>
+  </section>
+  <section class="pg-panel" aria-labelledby="pg-directory">
+    <h2 id="pg-directory">Sumber dan cakupan A–Z</h2>
+    <p>Pilih kategori untuk membuka sumber resmi. Label membedakan apa yang sudah ada di Bekal dari apa yang dibuka di situs sumber.</p>
+    <div class="pg-directory">
+      <article><span class="pg-tag">DATA DI PETA</span><h3>Gempa &amp; kejadian alam</h3><p>USGS untuk gempa; NASA EONET untuk kebakaran, badai, gunung api dan kejadian alam lain yang sedang tercatat.</p><a href="https://data.bmkg.go.id/gempabumi/" target="_blank" rel="noopener noreferrer">Gempa Indonesia di BMKG</a></article>
+      <article><span class="pg-tag">CITRA &amp; ESTIMASI</span><h3>Satelit, awan &amp; kebakaran</h3><p>Citra harian NASA serta kejadian kebakaran dari EONET. Orbit satelit cuaca sipil dihitung dari data orbit publik, bukan telemetri langsung.</p><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA Worldview</a></article>
+      <article><span class="pg-tag">DIREKTORI &amp; SUMBER</span><h3>Penerbangan sipil</h3><p>Titik bandara pilihan tersedia di peta. Jadwal dan status penerbangan diperiksa di operator masing-masing.</p><a href="https://ourairports.com/" target="_blank" rel="noopener noreferrer">Direktori OurAirports</a></article>
+      <article><span class="pg-tag">DIREKTORI &amp; SUMBER</span><h3>Laut, pelabuhan &amp; gelombang</h3><p>Titik pelabuhan pilihan tersedia di peta; prakiraan angin dan gelombang tersedia di BMKG Maritim.</p><a href="https://maritim.bmkg.go.id/" target="_blank" rel="noopener noreferrer">BMKG Maritim</a></article>
+      <article><span class="pg-tag">BUKA SUMBER</span><h3>Cuaca &amp; peringatan</h3><p>Untuk hujan, angin dan peringatan dini, gunakan prakiraan resmi. Bekal juga menampilkan peringatan AS dari NWS yang menyediakan area peta. Citra NASA adalah hasil pengamatan, bukan prakiraan.</p><a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca" target="_blank" rel="noopener noreferrer">Prakiraan cuaca BMKG</a></article>
+      <article><span class="pg-tag">BUKA SUMBER</span><h3>Kamera lalu lintas publik</h3><p>Buka feed yang disediakan resmi oleh operator jalan. Bekal tidak menyalin atau menyimpan rekaman kamera.</p><a href="https://wsdot.com/Travel/Real-time/Map/" target="_blank" rel="noopener noreferrer">Peta lalu lintas WSDOT</a></article>
+      <article><span class="pg-tag">BUKA SUMBER</span><h3>Berita &amp; kejadian global</h3><p>Telusuri liputan dan bandingkan sumber berita dari berbagai negara. Liputan bukan konfirmasi independen atas kejadian.</p><a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">GDELT Project</a></article>
+      <article><span class="pg-tag">BUKA SUMBER</span><h3>Transportasi &amp; infrastruktur sipil</h3><p>Rujukan jalur transportasi umum dan kabel laut yang telah dipublikasikan.</p><a href="https://www.openstreetmap.org/#map=5/-2.5/118" target="_blank" rel="noopener noreferrer">Transportasi di OpenStreetMap</a> · <a href="https://www.submarinecablemap.com/" target="_blank" rel="noopener noreferrer">Submarine Cable Map</a></article>
+      <article><span class="pg-tag">BUKA SUMBER</span><h3>Keamanan digital</h3><p>Rujukan advisori, mitigasi dan prioritas pembaruan perangkat lunak. Bukan alat pemindaian.</p><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener noreferrer">Advisori CISA</a></article>
+    </div>
+    <p class="pg-limit">Dasbor ini tidak memuat pelacakan kendaraan pribadi atau militer, posisi kapal individual, zona konflik langsung, atau data target serangan. Tidak semua sumber eksternal berstatus langsung.</p>
   </section>
   <footer class="pg-footer">
     <p><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php" target="_blank" rel="noopener noreferrer">USGS</a>: gempa M4,5+ dalam 7 hari terakhir. <a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener noreferrer">NASA EONET</a>: kejadian alam terbuka dalam 30 hari terakhir, maksimum 100 entri dari sumber. Data diperbarui saat halaman dibuka atau tombol muat ulang ditekan. Waktu ditampilkan dalam WIB.</p>
