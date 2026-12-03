@@ -202,5 +202,15 @@
     "icon": "film",
     "new": true,
     "landing_description": "Naskah, storyboard, timeline, warna, audio dan ekspor video"
+  },
+  {
+    "url": "pantau-global.html",
+    "name": "Pantau Global OSINT",
+    "description": "Pantau dunia langsung dari satu globe: pesawat sipil dan militer, satelit, 17.000+ CCTV publik, gempa, kebakaran hutan, cuaca ekstrem, berita live 24 jam, kapal, kabel bawah laut, dan serangan siber. Data terbuka dari OpenSky, USGS, NASA, NOAA, dan GDELT.",
+    "group": "studio",
+    "title": "Pantau Global OSINT: Pesawat, Satelit, CCTV, Gempa dan Berita Live",
+    "icon": "scan",
+    "new": true,
+    "landing_description": "Globe intelijen terbuka: pesawat, satelit, CCTV, gempa, dan berita dunia live"
   }
 ]
