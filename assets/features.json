@@ -212,5 +212,15 @@
     "icon": "scan",
     "new": true,
     "landing_description": "Globe intelijen terbuka: pesawat, satelit, CCTV, gempa, dan berita dunia live"
+  },
+  {
+    "url": "video-faceless.html",
+    "name": "Video Faceless AI",
+    "description": "Ubah topik menjadi video faceless yang jadi: naskah, narasi, gambar AI, animasi, dan teks berjalan. Simpan gaya sebagai template, kloning gaya video lain, potong video panjang jadi Shorts, atau jadwalkan video otomatis.",
+    "group": "studio",
+    "title": "Video Faceless AI: Generator Video YouTube dan TikTok Tanpa Wajah",
+    "icon": "film",
+    "new": true,
+    "landing_description": "Topik jadi video faceless: naskah, narasi, gambar, animasi, dan teks otomatis"
   }
 ]
