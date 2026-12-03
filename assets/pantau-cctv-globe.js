@@ -258,7 +258,7 @@
   async function request(path){
     const r=await fetch(path,{credentials:'omit',signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error('Data tidak termuat');return r.json();
   }
-  request('assets/cctv-indonesia.json').then(data=>{
+  request('assets/cctv-indonesia.json?v=20261204-peta1').then(data=>{
     rows=(data.points||[]).map(validate).filter(Boolean);
     const total=rows.filter(r=>r.mode==='hls').length;
     $('gc-coverage').textContent=total+' video di Bekal · '+(rows.length-total)+' rujukan operator';

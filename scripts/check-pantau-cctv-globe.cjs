@@ -32,7 +32,7 @@ class El{
  const flat={getZoom:()=>8,on(){},getCenter:()=>({lat:-7,lng:111}),invalidateSize(){this.invalidated=true;},setView(){this.centered=true;}};
  vm.runInNewContext(code,{window:win,document,URL,AbortSignal,L:leaflet,requestAnimationFrame:f=>frames.push(f),fetch:async url=>{calls.push(url);return{ok:true,json:async()=>({points:[good,portal,bad,badMedia]})};}});
  await new Promise(setImmediate);
- assert.deepEqual(calls,['assets/cctv-indonesia.json']);
+ assert.deepEqual(calls,['assets/cctv-indonesia.json?v=20261204-peta1']);
  assert.match(e('gc-coverage').textContent,/1 video di Bekal · 2 rujukan/);
  e('gc-filter').value='in';e('gc-filter').events.change();
  assert.equal(e('gc-list').children.length,1);
