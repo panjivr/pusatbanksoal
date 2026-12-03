@@ -11,6 +11,8 @@
 <link rel="icon" href="assets/bekal-favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/pantau-global.css">
+<link rel="stylesheet" href="assets/pantau-cctv-globe.css">
+<script src="assets/pantau-cctv-globe.js" defer></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
 <script src="assets/pantau-global-atlas.js" defer></script>
@@ -37,6 +39,30 @@
     <p>Jelajahi gempa, kejadian alam, citra satelit, dan simpul transportasi sipil. Setiap layer diberi label sesuai jenis dan umur datanya.</p>
   </header>
   <noscript>Aktifkan JavaScript untuk membuka peta dan daftar kejadian, atau gunakan tautan sumber di bawah.</noscript>
+  <section class="pg-panel gc-panel" id="cctv-indonesia" aria-labelledby="gc-title">
+    <div class="gc-top"><div><span class="pg-tag">BEKAL · CCTV JALAN PUBLIK</span><h2 id="gc-title">Pantau CCTV Indonesia</h2><p>Klik titik di globe atau pilih lokasi di samping. Jika operator menyediakan pemutar publik, tayangan dibuka di sini.</p></div><span id="gc-coverage" class="gc-status" role="status">Menyiapkan katalog…</span></div>
+    <div class="gc-layout">
+      <div class="gc-stage">
+        <canvas id="gc-canvas" tabindex="0" aria-label="Globe titik CCTV, gunakan tombol panah untuk memutar atau daftar kamera untuk memilih"></canvas>
+        <div class="gc-controls"><button type="button" id="gc-home">Indonesia</button><button aria-label="Perbesar globe" type="button" id="gc-in">+</button><button aria-label="Perkecil globe" type="button" id="gc-out">−</button></div>
+        <p class="gc-caption" id="gc-map-state">Seret globe untuk memutar. <span style="color:#71f3c3">●</span> Video di Bekal · <span style="color:#7fb7ff">●</span> Wilayah portal. Angka menunjukkan titik yang berdekatan. Peta dasar: Natural Earth.</p>
+      </div>
+      <aside class="gc-sidebar" aria-label="Pilih dan pantau CCTV">
+        <div class="gc-filter">
+          <label>Cari kamera, kota, atau jalan <input id="gc-search" type="search" maxlength="100" placeholder="Contoh: Semarang, Madiun, tol"></label>
+          <label>Jenis akses <select id="gc-filter"><option value="all">Semua titik &amp; portal</option><option value="in">Bisa dibuka di Bekal</option><option value="out">Portal atau lokasi saja</option></select></label>
+        </div>
+        <p id="gc-count" role="status"></p>
+        <ul id="gc-list" class="gc-list" aria-label="Titik dan sumber CCTV"></ul>
+      </aside>
+    </div>
+    <section class="gc-preview" aria-labelledby="gc-camera">
+      <div class="gc-preview-top"><div><span id="gc-badge" class="gc-status">BELUM DIPILIH</span><h3 id="gc-camera">Pilih titik CCTV</h3><p id="gc-meta">Nama lokasi, operator, dan jenis tayangan akan tampil di sini.</p></div><div class="gc-actions" id="gc-actions"></div></div>
+      <div id="gc-player" class="gc-player" hidden></div>
+      <p id="gc-player-state" role="status"></p>
+    </section>
+    <p class="gc-note">Bekal tidak merekam tayangan. Daftar ini berisi kamera lalu lintas yang memang dipublikasikan operator; bukan sensus seluruh CCTV. Portal yang melarang pemutaran dari situs lain tetap ditandai sebagai portal.</p>
+  </section>
   <section class="pg-panel" aria-labelledby="pg-view">
     <div class="pg-tools">
       <div><h2 id="pg-view">Peta kejadian</h2><p id="pg-status" role="status">Menyiapkan dasbor…</p></div>
