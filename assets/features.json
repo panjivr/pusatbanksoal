@@ -206,12 +206,12 @@
   {
     "url": "pantau-global.html",
     "name": "Pantau Global OSINT",
-    "description": "Pantau dunia langsung dari satu globe: pesawat sipil dan militer, satelit, 17.000+ CCTV publik, gempa, kebakaran hutan, cuaca ekstrem, berita live 24 jam, kapal, kabel bawah laut, dan serangan siber. Data terbuka dari OpenSky, USGS, NASA, NOAA, dan GDELT.",
+    "description": "Pantau gempa dan kejadian alam lewat peta interaktif Bekal. Bandingkan sumber, waktu kejadian, dan data resmi dari USGS serta NASA EONET.",
     "group": "studio",
-    "title": "Pantau Global OSINT: Pesawat, Satelit, CCTV, Gempa dan Berita Live",
+    "title": "Pantau Global OSINT: Gempa dan Kejadian Alam",
     "icon": "scan",
     "new": true,
-    "landing_description": "Globe intelijen terbuka: pesawat, satelit, CCTV, gempa, dan berita dunia live"
+    "landing_description": "Peta interaktif gempa dan kejadian alam dengan bukti dari USGS dan NASA."
   },
   {
     "url": "video-faceless.html",
