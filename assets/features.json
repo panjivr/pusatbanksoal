@@ -216,11 +216,11 @@
   {
     "url": "video-faceless.html",
     "name": "Video Faceless AI",
-    "description": "Ubah topik menjadi video faceless yang jadi: naskah, narasi, gambar AI, animasi, dan teks berjalan. Simpan gaya sebagai template, kloning gaya video lain, potong video panjang jadi Shorts, atau jadwalkan video otomatis.",
+    "description": "Topik jadi video faceless utuh — kini dengan Faceless Studio gratis: naskah AI, gambar per adegan, narasi, render di browser, potong Shorts, kloning gaya, pabrik konten & otomasi.",
     "group": "studio",
     "title": "Video Faceless AI: Generator Video YouTube dan TikTok Tanpa Wajah",
     "icon": "film",
     "new": true,
-    "landing_description": "Topik jadi video faceless: naskah, narasi, gambar, animasi, dan teks otomatis"
+    "landing_description": "Faceless Studio Bekal mengerjakan alur Calliope secara gratis di browsermu: naskah otomatis, template gaya, karakter konsisten, gambar AI, suara AI, musik latar, render WebM/MP4, subtitle SRT, thumbnail, potong video panjang jadi Shorts, kloning gaya dari video contoh, pabrik konten massal, dan otomasi berkala."
   }
 ]
