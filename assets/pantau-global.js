@@ -47,15 +47,20 @@
     const onlyFire=$('pg-fire')?.checked;
     const shown=events.filter(e=>(!onlyFire||e.category.toLowerCase()==='wildfires')&&(!search||e.title.toLowerCase().includes(search))&&(type==='all'||e.source===type)&&(area==='world'||(e.lat>=-12&&e.lat<=8&&e.lng>=93&&e.lng<=143)));
     $('pg-list').replaceChildren();points?.clearLayers();selected=new Map();
-    if(focus&&map)map.setView(area==='id'?[-2.5,118]:[12,0],area==='id'?4:2);
+    if(typeof window!=='undefined')window.BekalUnified?.setEvents(shown,focus?area:null);
+    if(focus&&map&&!(typeof window!=='undefined'&&window.BekalUnified))map.setView(area==='id'?[-2.5,118]:[12,0],area==='id'?4:2);
     $('pg-result').textContent=shown.length ? shown.length+' kejadian sesuai filter.' : 'Belum ada kejadian untuk filter ini dari sumber yang berhasil dimuat.';
     shown.forEach(e=>{
       if(map)selected.set(e,L.circleMarker([e.lat,e.lng],{radius:6,color:sources[e.source].color,weight:2,fillOpacity:.8}).bindPopup(()=>detail(e)).addTo(points));
     });
     for(const e of shown.slice(0,60)){
       const row=element('li');
-      const title=map?element('button',e.title):element('strong',e.title);
-      if(map){title.type='button';title.addEventListener('click',()=>{map.setView([e.lat,e.lng],Math.max(map.getZoom(),5));selected.get(e)?.openPopup();$('pg-map').scrollIntoView({block:'nearest'});});}
+      const unified=typeof window!=='undefined'?window.BekalUnified:null;
+      const title=map||unified?element('button',e.title):element('strong',e.title);
+      if(map||unified){title.type='button';title.addEventListener('click',()=>{
+        if(unified){unified.focusEvent(e);$('cctv-indonesia').scrollIntoView({block:'start'});if(unified.mode()==='map')selected.get(e)?.openPopup();}
+        else {map.setView([e.lat,e.lng],Math.max(map.getZoom(),5));selected.get(e)?.openPopup();$('pg-map').scrollIntoView({block:'nearest'});}
+      });}
       const text=element('div');text.append(title,element('small',sources[e.source].name+' · '+e.category+' · '+date(e.time)));
       row.append(text);
       if(e.url){const a=element('a','Sumber resmi');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a);}
@@ -79,15 +84,18 @@
   }
   if(typeof L!=='undefined'){
     try{
+      if(!window.BekalUnified)$('pg-map').hidden=false;
       map=L.map('pg-map',{minZoom:2}).setView([12,0],2);
       const base=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
         .on('tileerror',()=>{$('pg-map-status').hidden=false;}).addTo(map);
       points=L.layerGroup().addTo(map);
       window.BekalAtlas?.init(map, base);
+      window.BekalUnified?.setLeaflet(map);
     }catch{map=null;}
   }
   if(!map){$('pg-map').hidden=true;$('pg-map-status').hidden=false;}
   $('pg-fire')?.addEventListener('change',()=>{if($('pg-fire').checked)$('pg-type').value='eonet';render();});
+  $('pg-atlas')?.addEventListener('change',event=>{if(event.target.id!=='pg-search'&&event.target.id!=='pg-fire'&&typeof window!=='undefined')window.BekalUnified?.showMode('map',true);});
   $('pg-search')?.addEventListener('input',()=>render());
   $('pg-refresh').addEventListener('click',refresh);
   $('pg-area').addEventListener('change',()=>render(true));
