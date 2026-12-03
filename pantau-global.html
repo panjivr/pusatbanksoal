@@ -40,22 +40,25 @@
   </header>
   <noscript>Aktifkan JavaScript untuk membuka peta dan daftar kejadian, atau gunakan tautan sumber di bawah.</noscript>
   <section class="pg-panel gc-panel" id="cctv-indonesia" aria-labelledby="gc-title">
-    <div class="gc-top"><div><span class="pg-tag">BEKAL · CCTV JALAN PUBLIK</span><h2 id="gc-title">Pantau CCTV Indonesia</h2><p>Klik titik di globe atau pilih lokasi di samping. Jika operator menyediakan pemutar publik, tayangan dibuka di sini.</p></div><span id="gc-coverage" class="gc-status" role="status">Menyiapkan katalog…</span></div>
+    <div class="gc-top"><div><span class="pg-tag">BEKAL · CCTV JALAN PUBLIK</span><h2 id="gc-title">Peta CCTV dan Kejadian</h2><p>Kamera lalu lintas, gempa, dan kejadian alam tampil di satu peta. Pilih titik atau cari kamera di samping untuk melihat detail.</p></div><span id="gc-coverage" class="gc-status" role="status">Menyiapkan katalog…</span></div>
     <div class="gc-layout">
       <div class="gc-stage">
-        <canvas id="gc-canvas" tabindex="0" aria-label="Globe titik CCTV, gunakan tombol panah untuk memutar atau daftar kamera untuk memilih"></canvas>
-        <div class="gc-controls"><button type="button" id="gc-home">Indonesia</button><button aria-label="Perbesar globe" type="button" id="gc-in">+</button><button aria-label="Perkecil globe" type="button" id="gc-out">−</button></div>
-        <p class="gc-caption" id="gc-map-state">Seret globe untuk memutar. <span style="color:#71f3c3">●</span> Video di Bekal · <span style="color:#7fb7ff">●</span> Wilayah portal. Angka menunjukkan titik yang berdekatan. Peta dasar: Natural Earth.</p>
+        <canvas id="gc-canvas" tabindex="0" aria-label="Globe gabungan CCTV dan kejadian; gunakan tombol panah untuk memutar"></canvas>
+        <div id="pg-map" aria-label="Peta detail gabungan CCTV dan kejadian alam" hidden></div>
+        <div class="gc-controls"><button type="button" id="gc-mode" aria-pressed="false">Peta detail</button><button type="button" id="gc-home">Indonesia</button><button aria-label="Perbesar globe" type="button" id="gc-in">+</button><button aria-label="Perkecil globe" type="button" id="gc-out">−</button></div>
+        <p class="gc-caption" id="gc-map-state">Seret globe untuk memutar. <span style="color:#71f3c3">●</span> Video di Bekal · <span style="color:#7fb7ff">●</span> Wilayah portal · <span style="color:#ffab63">●</span> Gempa · <span style="color:#db9cff">●</span> Kejadian alam. Angka menunjukkan titik berdekatan. Peta dasar globe: Natural Earth.</p>
       </div>
       <aside class="gc-sidebar" aria-label="Pilih dan pantau CCTV">
         <div class="gc-filter">
           <label>Cari kamera, kota, atau jalan <input id="gc-search" type="search" maxlength="100" placeholder="Contoh: Semarang, Madiun, tol"></label>
+          <label>Wilayah <select id="gc-region"><option value="all">Seluruh Indonesia</option><option value="jatim">Jawa Timur</option><option value="near">Sekitar Ponorogo (±150 km)</option></select></label>
           <label>Jenis akses <select id="gc-filter"><option value="all">Semua titik &amp; portal</option><option value="in">Bisa dibuka di Bekal</option><option value="out">Portal atau lokasi saja</option></select></label>
         </div>
         <p id="gc-count" role="status"></p>
         <ul id="gc-list" class="gc-list" aria-label="Titik dan sumber CCTV"></ul>
       </aside>
     </div>
+    <p id="pg-map-status" role="status" hidden>Peta dasar tidak tersedia. Coba mode globe atau gunakan daftar lokasi.</p>
     <section class="gc-preview" aria-labelledby="gc-camera">
       <div class="gc-preview-top"><div><span id="gc-badge" class="gc-status">BELUM DIPILIH</span><h3 id="gc-camera">Pilih titik CCTV</h3><p id="gc-meta">Nama lokasi, operator, dan jenis tayangan akan tampil di sini.</p></div><div class="gc-actions" id="gc-actions"></div></div>
       <div id="gc-player" class="gc-player" hidden></div>
@@ -65,7 +68,7 @@
   </section>
   <section class="pg-panel" aria-labelledby="pg-view">
     <div class="pg-tools">
-      <div><h2 id="pg-view">Peta kejadian</h2><p id="pg-status" role="status">Menyiapkan dasbor…</p></div>
+      <div><h2 id="pg-view">Filter &amp; layer kejadian</h2><p id="pg-status" role="status">Menyiapkan dasbor…</p></div>
       <button type="button" id="pg-refresh">Muat ulang data</button>
     </div>
     <div class="pg-filters">
@@ -91,8 +94,7 @@
       <p id="pg-satellite-status" role="status"></p>
       <p id="pg-weather-status" role="status"></p>
     </fieldset>
-    <div id="pg-map" aria-label="Peta interaktif kejadian alam"></div>
-    <p id="pg-map-status" role="status" hidden>Peta dasar tidak tersedia. Detail kejadian tetap bisa dilihat di daftar.</p>
+    <p>Kontrol ini mengubah peta di atas. Citra, orbit, cuaca, dan layer atlas tambahan ditampilkan dalam mode Peta detail.</p>
     <ul id="pg-sources" class="pg-sources" aria-label="Status sumber"></ul>
   </section>
   <section class="pg-panel" aria-labelledby="pg-events">
