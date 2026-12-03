@@ -12,7 +12,7 @@
     Hls:['hls.js@1.6.13/dist/hls.min.js','fEfNl9em57mNliPdjtmm1Fr0vkCF4MIAHNcXXCtM+wc=']
   };
   const pending=new Map();
-  const allowedSources=new Set(['www.madiunkota.go.id','binamarga.pu.go.id','www.youtube.com','atcs-dishub.bandung.go.id','smartcity.jakarta.go.id','pantausemar.semarangkota.go.id','gasta.ponorogo.go.id','kominfo.magetan.go.id']);
+  const allowedSources=new Set(['www.madiunkota.go.id','binamarga.pu.go.id','www.youtube.com','atcs-dishub.bandung.go.id','smartcity.jakarta.go.id','pantausemar.semarangkota.go.id','gasta.ponorogo.go.id','kominfo.magetan.go.id','dishub.kedirikota.go.id']);
   const label=mode=>mode==='hls'?'Video di Bekal':'Portal resmi';
   const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const element=(tag,t='')=>{const x=document.createElement(tag);x.textContent=t;return x;};
@@ -40,6 +40,7 @@
       const u=new URL(raw);
       if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)return null;
       if(u.origin==='https://livepantau.semarangkota.go.id')return /^\/[0-9a-f-]{36}\/index\.m3u8$/i.test(u.pathname)?u.href:null;
+      if(u.origin==='https://pplterpadu.kedirikota.go.id:8888')return /^\/[a-z0-9_]+\/index\.m3u8$/i.test(u.pathname)?u.href:null;
       const official=new Set(['https://jmlive.jasamarga.com','https://cctvastra.lintasmarga.com','https://cctvbakter.my.id:2017','https://cctv.cms.co.id']);
       return official.has(u.origin)&&/\.m3u8$/i.test(u.pathname)?u.href:null;
     }catch{return null;}
@@ -171,7 +172,7 @@
   function details(r) {
     resetVideo();
     $('gc-camera').textContent=r.name;$('gc-badge').textContent=label(r.mode);
-    $('gc-meta').textContent=r.city+' · '+r.region+' · '+r.provider+(r.mode==='portal'?(r.lat===null?' · Lokasi kamera tidak tersedia untuk peta Bekal.':' · Titik wilayah; lokasi kamera ada di portal.') :r.approximate?' · Titik mewakili ruas. Posisi pastinya lihat nomor KM dari operator.':'');
+    $('gc-meta').textContent=r.city+' · '+r.region+' · '+r.provider+(r.mode==='portal'?(r.lat===null?' · Lokasi kamera tidak tersedia untuk peta Bekal.':' · Titik wilayah; lokasi kamera ada di portal.') :r.approximate?' · Penanda peta menunjukkan perkiraan wilayah. Nama simpang atau nomor KM mengikuti sumber operator.':'');
     const wrapper=$('gc-actions');wrapper.replaceChildren();
     if(r.stream){
       const b=element('button','Putar CCTV di sini');b.type='button';b.addEventListener('click',()=>play(r));wrapper.append(b);

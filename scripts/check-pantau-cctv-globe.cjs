@@ -4,7 +4,7 @@ const code=fs.readFileSync(path.join(root,'assets/pantau-cctv-globe.js'),'utf8')
 const data=JSON.parse(fs.readFileSync(path.join(root,'assets/cctv-indonesia.json'),'utf8'));
 const topo=JSON.parse(fs.readFileSync(path.join(root,'assets/geo/world-land-110m.json'),'utf8'));
 assert.equal(topo.type,'Topology');assert.ok(topo.objects.land);
-const known=new Set();for(const r of data.points){assert.ok(!known.has(r.id));known.add(r.id);if(r.mode==='hls'){assert.ok(Number.isFinite(r.lat)&&Number.isFinite(r.lon));assert.ok(['https://livepantau.semarangkota.go.id','https://jmlive.jasamarga.com','https://cctvastra.lintasmarga.com','https://cctvbakter.my.id:2017','https://cctv.cms.co.id'].includes(new URL(r.stream).origin));}}
+const known=new Set();for(const r of data.points){assert.ok(!known.has(r.id));known.add(r.id);if(r.mode==='hls'){assert.ok(Number.isFinite(r.lat)&&Number.isFinite(r.lon));assert.ok(['https://livepantau.semarangkota.go.id','https://jmlive.jasamarga.com','https://cctvastra.lintasmarga.com','https://cctvbakter.my.id:2017','https://cctv.cms.co.id','https://pplterpadu.kedirikota.go.id:8888'].includes(new URL(r.stream).origin));}}
 class El{
  constructor(){this.children=[];this.events={};this.textContent='';this.value='';this.hidden=false;this.classList={add(){},remove(){}};}
  addEventListener(k,v){this.events[k]=v;}

@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const sources = {
     usgs: {name:'USGS', url:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', color:'#e06c22'},
-    eonet: {name:'NASA EONET', url:'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&limit=100', color:'#145ad6'}
+    eonet: {name:'NASA EONET', url:'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&limit=100', color:'#9255ce'}
   };
   const formatter = new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'});
   let events = [], map, points, selected = new Map();
